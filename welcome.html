@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Khởi động hệ thống</title>
+
+<link
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+	rel="stylesheet" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/solid.min.css"
+	crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<style>
+body {
+  background: #0e488f;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-family: sans-serif;
+  margin: 0;
+  position: relative;
+}
+#closeBtn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: white;
+  transition: color 0.2s;
+}
+#closeBtn:hover {
+  color: #ff5555;
+}
+#reconnectBtn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 16px;
+  background: #2196f3;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+#reconnectBtn:hover {
+  background: #1976d2;
+}
+</style>
+</head>
+<body>
+  <button id="closeBtn" title="Đóng"><i class="fas fa-times"></i></button>
+
+  <h1>HỆ THỐNG KIOT LIX</h1>
+  <h2 style="display: flex;align-items: center;"><img style="width: 35px;" src="resources/gfx/icon-loading.gif" alt="loading"/> Đang khởi động hệ thống bán hàng...</h2>
+  <div id="status">Chuẩn bị kết nối...</div>
+  <button id="reconnectBtn" style="display:none;"><i class="fas fa-exchange-alt"></i> Kết nối lại</button>
+
+  <script>
+    const { ipcRenderer } = require('electron');
+    const statusEl = document.getElementById('status');
+    const closeBtn = document.getElementById('closeBtn');
+    const reconnectBtn = document.getElementById('reconnectBtn');
+
+    let socket = null;
+
+    // 🔹 Hàm kiểm tra kết nối WebSocket
+    function checkWebSocket() {
+      statusEl.textContent = 'Đang kiểm tra kết nối...';
+      reconnectBtn.style.display = 'none';
+
+      try {
+        socket = new WebSocket('ws://localhost:8081');
+        socket.onopen = () => {
+          statusEl.textContent = 'Server truyền dữ liệu đã sẵn sàng!';
+          statusEl.style.color = 'lightgreen';
+          reconnectBtn.style.display = 'none';
+
+          // Gửi tín hiệu sang main.js để mở màn hình chính
+          setTimeout(() => ipcRenderer.send('connection-success'), 2000);
+        };
+
+        socket.onerror = () => {
+          showConnectionError();
+        };
+
+        socket.onclose = () => {
+          showConnectionError();
+        };
+      } catch (e) {
+        showConnectionError();
+      }
+    }
+
+    // 🔸 Hiển thị lỗi kết nối
+    function showConnectionError() {
+      statusEl.textContent = '❌ Lỗi: Không thể kết nối Server truyền dữ liệu.';
+      statusEl.style.color = 'yellow';
+      reconnectBtn.style.display = 'inline-block';
+    }
+
+    // 🔹 Bắt sự kiện khi nhấn nút đóng
+    closeBtn.addEventListener('click', () => {
+      ipcRenderer.send('close-welcome');
+    });
+
+    // 🔹 Bắt sự kiện khi nhấn "Kết nối lại"
+    reconnectBtn.addEventListener('click', () => {
+	  ipcRenderer.send('reconnect-welcome');
+      checkWebSocket();
+    });
+	
+	setTimeout(function() {
+	  //chạy lần đầu
+	  checkWebSocket();
+	}, 2000);
+    
+    
+  </script>
+</body>
+</html>

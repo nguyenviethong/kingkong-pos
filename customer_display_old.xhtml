@@ -1,0 +1,609 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html lang="en" ng-app="displayApp">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport"
+	content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<meta name="description" content="" />
+<meta name="author" content="" />
+<title>KIOT</title>
+
+<script src="#{request.contextPath}/resources/js/indexeddb.js"></script>
+<script src="#{request.contextPath}/resources/admin/js/angular.js"></script>
+<link
+	href="#{request.contextPath}/resources/admin/css/bootstrap.min.css"
+	rel="stylesheet" />
+<script
+	src="#{request.contextPath}/resources/admin/js/bootstrap.bundle.min.js"></script>
+
+<script
+	src="#{request.contextPath}/resources/admin/js/jquery-3.6.0.min.js"></script>
+
+<script
+	src="#{request.contextPath}/resources/admin/js/ui-bootstrap-tpls-2.5.0.min.js"></script>
+<link href="#{request.contextPath}/resources/admin/css/styles.css"
+	rel="stylesheet" />
+<link
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+	rel="stylesheet" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link
+	href="#{request.contextPath}/resources/admin/css/fontawesome.min.css"
+	rel="stylesheet" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link rel="stylesheet"
+	href="#{request.contextPath}/resources/admin/css/brands.min.css"
+	crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/solid.min.css"
+	crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link
+	href="#{request.contextPath}/resources/admin/css/angularjs-toast.min.css"
+	rel="stylesheet" />
+<script
+	src="#{request.contextPath}/resources/admin/js/angular-sanitize.min.js"></script>
+<script
+	src="#{request.contextPath}/resources/admin/js/angular-animate.min.js"></script>
+<script
+	src="#{request.contextPath}/resources/admin/js/angularjs-toast.min.js"></script>
+
+<!-- 23/11/2023 -->
+<script src="#{request.contextPath}/pages/admin/js/utilityDongBoLib.js"></script>
+<!-- start object class -->
+<script
+	src="#{request.contextPath}/pages/admin/js/chuongtrinhkhuyenmai.js"></script>
+<script src="#{request.contextPath}/pages/admin/js/BanHangDTO.js"></script>
+<script src="#{request.contextPath}/pages/admin/js/BanHangDetailDTO.js"></script>
+<script
+	src="#{request.contextPath}/pages/admin/js/thongtinhoadondientu.js" />
+<!-- end object class -->
+
+<style>
+
+/*print html */
+.tbReport {
+	border-spacing: 0;
+	border-collapse: collapse;
+	width: 100%;
+	margin: 0px !important;
+	font-size: 12px;
+}
+
+.tbReport .tr_header {
+	border-top: 1.2px solid #0b0b0b;
+	border-bottom: 1.2px solid #0b0b0b;
+}
+
+.vertical-align {
+	-webkit-writing-mode: vertical-rl;
+	-ms-writing-mode: tb-rl;
+	writing-mode: vertical-rl;
+	transform: rotate(180deg);
+	text-align: center;
+}
+
+.div_12 {
+	float: left;
+	width: 100%;
+	position: relative;
+	display: block;
+}
+
+.div_7 {
+	float: left;
+	width: 60%;
+	position: relative;
+	display: block;
+}
+
+.div_6 {
+	float: left;
+	width: 50%;
+	position: relative;
+	display: block;
+}
+
+.div_5 {
+	float: left;
+	width: 40%;
+	position: relative;
+	display: block;
+}
+
+.div_8 {
+	float: left;
+	width: 66.667%;
+	position: relative;
+	display: block;
+}
+
+.div_4 {
+	float: left;
+	width: 33.333%;
+	position: relative;
+	display: block;
+}
+
+.div_3 {
+	float: left;
+	width: 25%;
+	position: relative;
+	display: block;
+}
+
+.div_2 {
+	float: left;
+	width: 16.666%;
+	position: relative;
+	display: block;
+}
+
+.tong_don_hang {
+	padding-top: 20px;
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.tong_don_hang .textcus {
+	font-weight: bold;
+	font-size: 18px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  background: #ffffff;
+  color: #333;
+  min-height: 100vh;
+}
+
+/* Container chính */
+.display-container {
+  width: 100%;
+  padding: 10px 20px;
+  box-sizing: border-box;
+}
+
+/* Tiêu đề */
+.display-header {
+  text-align: center;
+  padding: 10px 0 15px 0;
+  border-bottom: 2px solid #237fcd;
+  margin-bottom: 10px;
+}
+
+.display-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: #237fcd;
+}
+
+/* Bảng sản phẩm */
+.tbReport, .items {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed; /* 🔹 Giữ cột cố định kích thước */
+}
+
+.tbReport th,
+.tbReport td {
+  padding: 8px;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+}
+
+.tbReport th {
+  background: #237fcd;
+  color: white;
+  font-weight: 600;
+}
+
+.tbReport tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+/* Các dòng khuyến mãi */
+.items .item td {
+  font-size: 0.95rem;
+}
+
+/* Tổng cộng */
+.total-box {
+  text-align: right;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #237fcd;
+  margin-top: 10px;
+  border-top: 2px solid #237fcd;
+  padding-top: 8px;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+/* Chữ chạy khuyến mãi */
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  box-sizing: border-box;
+  animation: scrollText 15s linear infinite;
+  color: #237fcd;
+  font-weight: 500;
+  margin-top: 15px;
+}
+
+@keyframes scrollText {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.tbReport th, .tbReport td,
+.items th, .items td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  font-size: 1rem;
+  text-align: left;
+}
+
+/* Định nghĩa độ rộng cột CHUẨN */
+.col-stt      { width: 40px; text-align: center !important; }
+.col-ten      { width: 50%; text-align: left !important; }
+.col-soluong  { width: 80px; text-align: center !important; }
+.col-dongia   { width: 100px; text-align: right !important; }
+.col-thanhtien{ width: 120px; text-align: right !important; }
+
+/* Bảng khuyến mãi (ẩn header) */
+.items thead { display: none; }
+.items tr { background: #f8fcff; }
+.items td { font-size: 0.95rem; color: #237fcd; border-style: dashed; }
+
+/* Dòng khuyến mãi */
+.row-km {
+  background: #eef7ff;
+  color: #237fcd;
+  font-style: italic;
+}
+.row-km td.col-ten::before {
+  content: "🎁 ";
+}
+
+
+.table-container {
+  width: 100%;
+  border: 1px solid #ccc;
+  background: #fff;
+}
+
+/* Header và Body cùng style */
+.tbReport {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* Header cố định */
+.tbHeader th {
+  background: #237fcd;
+  color: #fff;
+  font-weight: bold;
+  padding: 8px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+/* Body có thể cuộn */
+.table-scroll {
+  max-height: 1000px; /* Chiều cao vùng cuộn */
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Giữ width cột cố định — giống Header */
+.tbBody td,
+.tbHeader th {
+  border: 1px solid #eee;
+  padding: 6px 8px;
+}
+/* Dòng khuyến mãi */
+.row-km {
+  background: #f0f8ff;
+  color: #237fcd;
+  font-style: italic;
+  border-bottom: 1px dashed #ccc;
+}
+.row-km td.col-ten::before {
+  content: "🎁 ";
+}
+
+/* Thanh cuộn */
+.table-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.table-scroll::-webkit-scrollbar-thumb {
+  background: #237fcd;
+  border-radius: 4px;
+}
+
+
+</style>
+
+
+<script>
+angular.module('displayApp', [])
+.controller('DisplayCtrl', function($scope) {
+  const channel = new BroadcastChannel('customer_display');
+  $scope.banHangDTODisplay = { banHangDetailDTOs: [] };
+
+  channel.onmessage = function(e) {
+    $scope.banHangDTODisplay = e.data;
+    var khachDua = $scope.banHangDTODisplay.khachDua;
+	var khachDuaNumber = khachDua;
+	try {
+		khachDuaNumber = parseInt(khachDua.replace(/,/g, ""), 10);
+	} catch (e) {
+	}
+	$scope.banHangDTODisplay.khachDua = khachDuaNumber
+
+	var discount = $scope.banHangDTODisplay.discount;
+	var discountNumber = discount;
+	try {
+		discountNumber = parseInt(discount.replace(/,/g, ""), 10);
+	} catch (e) {
+	}
+	$scope.banHangDTODisplay.discount = discountNumber
+	
+    $scope.$apply(); // cập nhật UI
+  };
+});
+
+</script>
+<script>
+//<![CDATA[
+	
+//]]>
+</script>
+
+<script>
+    const { ipcRenderer } = require('electron');
+    const app = angular.module('posApp', []);
+    app.controller('CustomerController', function($scope) {
+      $scope.items = [];
+      $scope.total = 0;
+
+      ipcRenderer.on('update-customer-display', (event, data) => {
+        $scope.$apply(() => {
+          $scope.items = data.items;
+          $scope.total = data.total;
+        });
+      });
+    });
+  </script>
+
+</head>
+<body>
+	<div class="logo"></div>
+	<div ng-controller="DisplayCtrl">
+		<div class="display-container">
+			 <div class="display-header">
+		      <h1>💙 CẢM ƠN QUÝ KHÁCH ĐÃ MUA HÀNG 💙</h1>
+		    </div>
+		    
+		    <div id="div_table_detail" class="col-lg-12 pl-0 pr-0">
+				<div class="div_12"
+					style="padding: 0px; display: block; right: 0px; margin-left: 0px;">
+					<div class="col-md-12" style="padding: 0px;">
+						<table class="tbReport items" style="padding: 0px;">
+							<!-- <thead> -->
+							
+							    <tr>
+							      <th class="col-stt">STT</th>
+							      <th class="col-ten">Tên hàng</th>
+							      <th class="col-stt">ĐVT</th>
+							      <th class="col-dongia">Đơn giá</th>
+							      <th class="col-soluong">SL</th>
+							      
+							      <th class="col-thanhtien">Thành tiền</th>
+							    </tr>
+							  
+							<tr
+								style="border-top: 1.2px solid #0b0b0b; border-bottom: 1.2px solid #0b0b0b;">
+							</tr>
+							
+						</table>
+						  <!-- Bọc tbody bằng div để cuộn -->
+						  <div class="table-scroll">
+						  		<table class="tbReport tbBody">
+						  			<!-- </thead> -->
+									<tbody class="item"
+										ng-repeat="item in banHangDTODisplay.banHangDetailDTOs"
+										style="padding: 0px;">
+		
+										<tr
+											style="border-bottom: 1.2px #0b0b0b; border-bottom-style: dashed;">
+											<td class="col-stt">{{$index + 1}}</td>
+												
+											<td class="col-ten">{{item.productCokieDTO.tenhang}}</td>
+												
+											<td class="col-stt">{{item.productCokieDTO.unit}}</td>
+											
+											<td class="col-dongia" style="text-align: center;">{{item.price % 1 === 0 ?
+												(item.price | number) : (item.price | number:5) }} <label
+												ng-show=""
+												style="padding-left: 10px; text-decoration: line-through; display: {{item.discount&gt; 0? 'inline-block !important;color: red;': 'none;'}}">
+													{{item.unitPrice % 1 === 0 ? (item.unitPrice | number) :
+													(item.unitPrice | number:5) }}</label>
+											</td>
+											<td class="col-soluong">{{item.quantity % 1 === 0
+												? (item.quantity | number) : (item.quantity | number:5) }}</td>
+											<td class="col-thanhtien">{{item.total % 1 === 0 ?
+												(item.total | number) : (item.total | number:5) }}</td>
+										</tr>
+										<!-- Dòng khuyến mãi chính (tên chương trình) -->
+										<tr class="row-km-title" ng-repeat-start="item_chuongtrinhkm in item.banHangKhuyenMaiDTOs">
+										  <td colspan="6">
+										    <p class="mb-0 pb-0"
+										       style="font-weight: bold; background: #237fcd; color: white; padding: 5px; margin: 0;">
+										      	🎁 {{item_chuongtrinhkm.chuongTrinhKhuyenMaiName}}
+										    </p>
+										  </td>
+										</tr>
+										<!-- Các dòng chi tiết khuyến mãi -->
+										<tr class="row-km"
+										    ng-repeat="item_chuongtrinhkm_detail in item_chuongtrinhkm.banHangKhuyenMaiDetailDTOs"
+										    ng-repeat-end="ng-repeat-end">
+										    
+										    <td class="col-stt"></td>
+																			<td class="col-ten">{{item_chuongtrinhkm_detail.productCokieDTO.tenhang}}
+																				</td>
+																			<td class="col-stt">{{item_chuongtrinhkm_detail.productCokieDTO.unit}}</td>
+																			<td class="col-dongia">{{item_chuongtrinhkm_detail.price
+																				% 1 === 0 ? (item_chuongtrinhkm_detail.price | number)
+																				: (item_chuongtrinhkm_detail.price | number:5) }}
+																				<div>
+																					<label ng-show="(item.percentDiscount != 0)"
+																						style="text-decoration: line-through;">
+																						{{item_chuongtrinhkm_detail.unitPrice % 1 === 0 ?
+																						(item_chuongtrinhkm_detail.unitPrice | number) :
+																						(item_chuongtrinhkm_detail.unitPrice | number:5) }}
+																					</label>
+																				</div>
+		
+																			</td>
+																			<td class="col-soluong">
+																				{{item_chuongtrinhkm_detail.quantity % 1 === 0 ?
+																				(item_chuongtrinhkm_detail.quantity | number) :
+																				(item_chuongtrinhkm_detail.quantity | number:5) }}</td>
+																			<td class="col-thanhtien">
+																				{{item_chuongtrinhkm_detail.total % 1 === 0 ?
+																				(item_chuongtrinhkm_detail.total | number) :
+																				(item_chuongtrinhkm_detail.total | number:5) }}</td>
+										</tr>
+										
+										
+									</tbody>
+						  		</table>
+						  </div>
+					</div>
+					<div class="col-lg-12"
+						style="padding: 0px; border-bottom: 1.2px #0b0b0b; font-size: 12px;"
+						ng-style="{'display': banHangDTODisplay.tongTienChietKhauSP != 0 ? 'block' : 'none'}">
+						<p>{{banHangDTODisplay.tongTienChietKhauSPStr}}</p>
+					</div>
+					<div class="col-lg-12"
+						style="padding: 0px; border-bottom: 1.2px #0b0b0b;"
+						ng-style="{'display': donHangKmSanPham ? 'block' : 'none'}">
+						<div class="div_12" style="font-weight: bold; font-size: 12px;">Khuyến
+							mãi hóa đơn</div>
+						<div style="padding: 0px;">
+							<table class="items" style="width: 100%; padding: 0px;">
+								<thead>
+									<tr>
+										<th></th>
+									</tr>
+								</thead>
+								<tbody class="item">
+									<tr
+										ng-repeat="item_r_kmHD in banHangDTODisplay.banHangKhuyenMaiDTOHD track by item_r_kmHD.chuongTrinhKhuyenMaiId">
+										<td>
+											<div class="col-lg-12 pl-0 pr-0 pb-2">
+												<div style="padding: 0px;">
+													<table style="width: 100%; padding: 0px;">
+														<thead>
+															<tr>
+																<th rowspan="2" style="width: 120px; text-align: left;"></th>
+																<th rowspan="2" style="width: 30px; text-align: center;"></th>
+																<th rowspan="2" style="width: 30px; text-align: center;"></th>
+																<th rowspan="2" style="width: 50px; text-align: right;"></th>
+																<!-- Add more columns if needed -->
+															</tr>
+														</thead>
+														<tbody
+															ng-repeat="item_chuongtrinhkm_detail in item_r_kmHD.banHangKhuyenMaiDetailDTOs">
+
+															<tr
+																style="border-bottom: 1.2px #0b0b0b; border-bottom-style: dashed;">
+																<td style="font-size: 12px;">{{item_chuongtrinhkm_detail.productCokieDTO.tenhang}}
+																	({{item_chuongtrinhkm_detail.productCokieDTO.unit}})</td>
+																<td style="font-size: 12px; text-align: center;">{{item_chuongtrinhkm_detail.price
+																	% 1 === 0 ? (item_chuongtrinhkm_detail.price | number)
+																	: (item_chuongtrinhkm_detail.price | number:5) }}
+																	<div>
+																		<label ng-show="(item.percentDiscount != 0)"
+																			style="text-decoration: line-through; font-size: 12px;">
+																			{{item_chuongtrinhkm_detail.unitPrice % 1 === 0 ?
+																			(item_chuongtrinhkm_detail.unitPrice | number) :
+																			(item_chuongtrinhkm_detail.unitPrice | number:5) }} </label>
+																	</div>
+																</td>
+																<td style="text-align: center; font-size: 12px;">
+																	{{item_chuongtrinhkm_detail.quantity % 1 === 0 ?
+																	(item_chuongtrinhkm_detail.quantity | number) :
+																	(item_chuongtrinhkm_detail.quantity | number:5) }}</td>
+																<td style="text-align: right; font-size: 12px;">
+																	{{item_chuongtrinhkm_detail.total % 1 === 0 ?
+																	(item_chuongtrinhkm_detail.total | number) :
+																	(item_chuongtrinhkm_detail.total | number:5) }}</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+											</div>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+
+					</div>
+					<div class="col-lg-12 tong_don_hang total-box" style="padding:0px;display: flex;flex-wrap: wrap;">
+						<div class="div_6" style="text-align: left;">
+						
+						</div>
+						<div class="div_4" style="text-align: left;">
+							<div class="textcus">Tổng tiền hàng:</div>
+							<div class="textcus">Giảm giá
+								{{banHangDTODisplay.percentDiscount}} % :</div>
+							<div class="textcus">Tổng thanh toán:</div>
+							<div class="textcus">Tiền khách đưa:</div>
+							<div class="textcus">Tiền thừa trả khách:</div>
+						</div>
+						<div class="div_2" style="text-align: right;">
+							<div class="textcus">{{banHangDTODisplay.total % 1 === 0 ?
+								(banHangDTODisplay.total | number) : (banHangDTODisplay.total |
+								number:5) }}</div>
+							<div class="textcus">{{banHangDTODisplay.discount % 1 === 0
+								? (banHangDTODisplay.discount | number) :
+								(banHangDTODisplay.discount | number:5) }}</div>
+							<div class="textcus">{{banHangDTODisplay.canTra % 1 === 0 ?
+								(banHangDTODisplay.canTra | number) : (banHangDTODisplay.canTra
+								| number:5) }}</div>
+							<div class="textcus">{{banHangDTODisplay.khachDua % 1 === 0
+								? (banHangDTODisplay.khachDua | number) :
+								(banHangDTODisplay.khachDua | number:5) }}</div>
+								
+							<div class="textcus">{{banHangDTODisplay.tienThua % 1 === 0
+								? (banHangDTODisplay.tienThua | number) :
+								(banHangDTODisplay.tienThua | number:5) }}</div>
+						</div>
+					</div>
+
+
+
+
+				</div>
+			</div>
+		</div>
+		
+	</div>
+</body>
+</html>

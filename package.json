@@ -1,0 +1,58 @@
+{
+  "name": "electron_pq",
+  "version": "1.0.0",
+  "description": "Ứng dụng POS bán hàng",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+	"build": "electron-builder --publish never",
+    "release": "electron-builder --publish always"
+  },
+  "build": {
+    "appId": "kingkongmart.vn.pos",
+    "productName": "KingKong POS",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "nguyenviethong",
+        "repo": "kingkong-pos",
+		"releaseType": "release"
+      }
+    ],
+    "win": {
+	  "target": "nsis",
+	  "icon": "assets/icon.ico",
+	  "artifactName": "${productName} Setup ${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "KingKong POS",
+      "deleteAppDataOnUninstall": false
+    },
+    "directories": {
+      "buildResources": "assets",
+      "output": "dist"
+    }
+  },
+  "keywords": [],
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nguyenviethong/kingkong-pos.git"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^38.2.2",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.9",
+    "ws": "^8.21.0"
+  },
+  "overrides": {
+    "js-yaml": "^4.3.1"
+  }
+}

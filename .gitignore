@@ -1,0 +1,16 @@
+node_modules/
+dist/
+app/
+.npm-cache/
+*.log
+
+# Local certificates and secrets
+ssl/*.pem
+.env
+.env.*
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,95 @@
+@charset "UTF-8";
+
+/* Add this CSS to your stylesheet or in a style block in your HTML */
+.table-container {
+	width: 100%;
+	font-size: 14px;
+	border-collapse: collapse;
+	margin-top: 20px;
+}
+
+.table-container th, .table-container td {
+	border: 1px solid #dddddd;
+	text-align: left;
+	padding: 8px;
+}
+
+.table-container th {
+	background-color: #f2f2f2;
+}
+
+.table-container tbody tr:hover {
+	background-color: #f5f5f5;
+}
+
+.table-container th.sortable {
+	cursor: pointer;
+}
+
+.table-container th.sort-asc::after, .table-container th.sort-desc::after
+	{
+	content: " ▼";
+	font-size: 12px;
+	color: #666666;
+	padding-left: 5px;
+}
+
+.table-container th.sort-asc::after {
+	content: " ▲";
+}
+
+.table-container td span {
+	font-weight: bold;
+}
+
+.pagination {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin-top: 20px;
+	font-size: 12px;
+	margin-bottom: 20px;
+}
+
+.pagination button {
+	/*  background-color: #4CAF50;
+    color: white; */
+	border: 1px solid white;
+	padding: 8px 16px;
+	margin: 0 5px;
+	cursor: pointer;
+}
+
+.pagination button:hover:not ([disabled] ){
+	background-color: #45a049;
+	color: white;
+}
+
+.pagination button:disabled {
+	background-color: #cccccc;
+	color: #666666;
+	cursor: not-allowed;
+}
+
+.pagination .active {
+	background-color: #007bff;
+	color: white;
+}
+
+[uib-popover-popup].popover, [uib-popover-html-popup].popover, [uib-popover-template-popup].popover
+	{
+	padding: 5px;
+	border-style: outset;
+	width: 500px !important;
+	opacity: 1;
+	max-width: 500px !important;
+}
+
+.btn .active .text-info {
+	color: white !important;
+}
+
+.border-outset-height100vh {
+	height: 100vh;
+	border-style: outset;
+}

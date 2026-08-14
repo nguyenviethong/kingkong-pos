@@ -1,0 +1,4746 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="banHangOffline">
+<head>
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;"/>
+
+<meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport"
+	content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<meta name="description" content="" />
+<meta name="author" content="" />
+<title>KIOT</title>
+
+<script src="resources/js/indexeddb.js"></script>
+<script src="resources/admin/js/angular.js"></script>
+<script src="resources/admin/js/select.min.js"></script>
+<link href="resources/admin/css/select.min.css"
+	rel="stylesheet" />
+<link
+	href="resources/admin/css/bootstrap.min.css"
+	rel="stylesheet" />
+<script
+	src="resources/admin/js/bootstrap.bundle.min.js"></script>
+
+<script
+	src="resources/admin/js/jquery-3.6.0.min.js"></script>
+
+<script
+	src="resources/admin/js/ui-bootstrap-tpls-2.5.0.min.js"></script>
+<link href="resources/admin/css/styles.css"
+	rel="stylesheet" />
+<script src="pages/admin/js/app.js"></script>
+<link
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+	rel="stylesheet" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link
+	href="resources/admin/css/fontawesome.min.css"
+	rel="stylesheet" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link rel="stylesheet"
+	href="resources/admin/css/brands.min.css"
+	crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/solid.min.css"
+	crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link
+	href="resources/admin/css/angularjs-toast.min.css"
+	rel="stylesheet" />
+<script
+	src="resources/admin/js/angular-sanitize.min.js"></script>
+<script
+	src="resources/admin/js/angular-animate.min.js"></script>
+<script
+	src="resources/admin/js/angularjs-toast.min.js"></script>
+
+<!-- 23/11/2023 -->
+<script src="pages/admin/js/utilityDongBoLib.js"></script>
+<!-- start object class -->
+<script
+	src="pages/admin/js/chuongtrinhkhuyenmai.js"></script>
+<script src="pages/admin/js/BanHangDTO.js"></script>
+<script src="pages/admin/js/BanHangDetailDTO.js"></script>
+<script src="pages/admin/js/thongtinhoadondientu.js"/>
+<!-- end object class -->
+
+
+<script>
+//<![CDATA[
+var lastKeyCode = "";
+document.addEventListener('keydown',  function (event) {
+	if (lastKeyCode == "ControlLeft" && event.code == "KeyJ")
+        event.preventDefault();
+	    lastKeyCode = event.code;
+	}
+);
+
+
+//]]>
+</script>
+<script>
+    const { ipcRenderer } = require('electron');
+    const app = angular.module('posApp', []);
+    app.controller('PosController', function($scope) {
+      $scope.cart = [];
+
+      $scope.addItem = function() {
+        $scope.cart.push({ name: 'Coca-Cola', price: 12000, qty: 1 });
+      };
+
+      $scope.sendToCustomer = function() {
+        ipcRenderer.send('update-customer-display', {
+          items: $scope.cart,
+          total: $scope.cart.reduce((sum, i) => sum + i.price * i.qty, 0)
+        });
+      };
+    });
+  </script>
+<script src="resources/admin/js/ngStorage.min.js"></script>
+
+<style>
+.dropdown-menu {
+	overflow: auto;
+	max-height: 810px;
+}
+
+/* styles.css */
+.box::before {
+	content: "";
+	width: 440px;
+	height: 440px;
+	background-color: #89cff0;
+	position: absolute;
+	z-index: -1;
+	top: 50%;
+	left: 50%;
+	-webkit-transform: translate(-50%, -50%);
+	transform: translate(-50%, -50%);
+	border-radius: 50%;
+}
+
+.box-body {
+	position: relative;
+	height: 200px;
+	width: 200px;
+	margin-top: 123.3333333333px;
+	background-color: #cc231e;
+	border-bottom-left-radius: 5%;
+	border-bottom-right-radius: 5%;
+	box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.3);
+	background: linear-gradient(#762c2c, #ff0303);
+}
+
+.box-body .img {
+	opacity: 0;
+	ransform: translateY(0%);
+	transition: all 0.5s;
+	margin: 0 auto;
+	display: block;
+}
+
+.box-body:hover {
+	cursor: pointer;
+	-webkit-animation: box-body 1s forwards ease-in-out;
+	animation: box-body 1s forwards ease-in-out;
+}
+
+.box-body:hover .img {
+	opacity: 1;
+	z-index: 0;
+	transform: translateY(-157px);
+}
+
+.box-body:hover .box-lid {
+	-webkit-animation: box-lid 1s forwards ease-in-out;
+	animation: box-lid 1s forwards ease-in-out;
+}
+
+.box-body:hover .box-bowtie::before {
+	-webkit-animation: box-bowtie-left 1.1s forwards ease-in-out;
+	animation: box-bowtie-left 1.1s forwards ease-in-out;
+}
+
+.box-body:hover .box-bowtie::after {
+	-webkit-animation: box-bowtie-right 1.1s forwards ease-in-out;
+	animation: box-bowtie-right 1.1s forwards ease-in-out;
+}
+
+.box-body::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	-webkit-transform: translateX(-50%);
+	transform: translateX(-50%);
+	width: 50px;
+	background: linear-gradient(#ffffff, #ffefa0)
+}
+
+.box-lid {
+	position: absolute;
+	z-index: 1;
+	left: 50%;
+	-webkit-transform: translateX(-50%);
+	transform: translateX(-50%);
+	bottom: 90%;
+	height: 40px;
+	background-color: #cc231e;
+	height: 40px;
+	width: 220px;
+	border-radius: 5%;
+	box-shadow: 0 8px 4px -4px rgba(0, 0, 0, 0.3);
+}
+
+.box-lid::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	-webkit-transform: translateX(-50%);
+	transform: translateX(-50%);
+	width: 50px;
+	background: linear-gradient(#ffefa0, #fff)
+}
+
+.box-bowtie {
+	z-index: 1;
+	height: 100%;
+}
+
+.box-bowtie::before, .box-bowtie::after {
+	content: "";
+	width: 83.3333333333px;
+	height: 83.3333333333px;
+	border: 16.6666666667px solid white;
+	border-radius: 50% 50% 0 50%;
+	position: absolute;
+	bottom: 99%;
+	z-index: -1;
+}
+
+.box-bowtie::before {
+	left: 50%;
+	-webkit-transform: translateX(-100%) skew(10deg, 10deg);
+	transform: translateX(-100%) skew(10deg, 10deg);
+}
+
+.box-bowtie::after {
+	left: 50%;
+	-webkit-transform: translateX(0%) rotate(90deg) skew(10deg, 10deg);
+	transform: translateX(0%) rotate(90deg) skew(10deg, 10deg);
+}
+
+@
+-webkit-keyframes box-lid { 0%, 42% {
+	-webkit-transform: translate3d(-50%, 0%, 0) rotate(0deg);
+	transform: translate3d(-50%, 0%, 0) rotate(0deg);
+}
+
+60%
+{
+-webkit-transform
+
+
+
+
+:
+
+
+ 
+
+
+translate3d
+
+
+
+
+(-85%
+,
+-230%,
+0)
+rotate
+
+
+
+
+(-25
+deg
+
+
+);
+transform
+
+
+
+
+:
+
+
+ 
+
+
+translate3d
+
+
+
+
+(-85%
+,
+-230%,
+0)
+rotate
+
+
+
+
+(-25
+deg
+
+
+);
+}
+90%,
+100%
+{
+-webkit-transform
+
+
+
+
+:
+
+
+ 
+
+
+translate3d
+
+
+
+
+(-119%
+,
+225%,
+0)
+rotate
+
+
+
+
+(-70
+deg
+
+
+);
+transform
+
+
+
+
+:
+
+
+ 
+
+
+translate3d
+
+
+
+
+(-119%
+,
+225%,
+0)
+rotate
+
+
+
+
+(-70
+deg
+
+
+);
+}
+}
+@
+keyframes box-lid { 0%, 42% {
+	-webkit-transform: translate3d(-50%, 0%, 0) rotate(0deg);
+	transform: translate3d(-50%, 0%, 0) rotate(0deg);
+}
+
+60%
+{
+-webkit-transform
+
+
+
+
+:
+
+
+ 
+
+
+translate3d
+
+
+
+
+(-85%
+,
+-230%,
+0)
+rotate
+
+
+
+
+(-25
+deg
+
+
+);
+transform
+
+
+
+
+:
+
+
+ 
+
+
+translate3d
+
+
+
+
+(-85%
+,
+-230%,
+0)
+rotate
+
+
+
+
+(-25
+deg
+
+
+);
+}
+90%,
+100%
+{
+-webkit-transform
+
+
+
+
+:
+
+
+ 
+
+
+translate3d
+
+
+
+
+(-119%
+,
+225%,
+0)
+rotate
+
+
+
+
+(-70
+deg
+
+
+);
+transform
+
+
+
+
+:
+
+
+ 
+
+
+translate3d
+
+
+
+
+(-119%
+,
+225%,
+0)
+rotate
+
+
+
+
+(-70
+deg
+
+
+);
+}
+}
+@
+-webkit-keyframes box-body { 0% {
+	-webkit-transform: translate3d(0%, 0%, 0) rotate(0deg);
+	transform: translate3d(0%, 0%, 0) rotate(0deg);
+}
+
+25%
+{
+-webkit-transform
+
+
+
+
+:
+
+
+ 
+
+
+translate3d
+
+
+
+
+(0%
+,
+25%,
+0)
+rotate
+
+
+
+
+(20
+deg
+
+
+);
+transform
+
+
+
+
+:
+
+
+ 
+
+
+translate3d
+
+
+
+
+(0%
+,
+25%,
+0)
+rotate
+
+
+
+
+(20
+deg
+
+
+);
+}
+50%
+{
+-webkit-transform
+
+
+
+
+:
+
+
+ 
+
+
+translate3d
+
+
+
+
+(0%
+,
+-15%,
+0)
+rotate
+
+
+
+
+(0
+deg
+
+
+);
+transform
+
+
+
+
+:
+
+
+ 
+
+
+translate3d
+
+
+
+
+(0%
+,
+-15%,
+0)
+rotate
+
+
+
+
+(0
+deg
+
+
+);
+}
+70%
+{
+-webkit-transform
+
+
+
+
+:
+
+
+ 
+
+
+translate3d
+
+
+
+
+(0%
+,
+0%,
+0)
+rotate
+
+
+
+
+(0
+deg
+
+
+);
+transform
+
+
+
+
+:
+
+
+ 
+
+
+translate3d
+
+
+
+
+(0%
+,
+0%,
+0)
+rotate
+
+
+
+
+(0
+deg
+
+
+);
+}
+}
+@
+keyframes box-body { 0% {
+	-webkit-transform: translate3d(0%, 0%, 0) rotate(0deg);
+	transform: translate3d(0%, 0%, 0) rotate(0deg);
+}
+
+25%
+{
+-webkit-transform
+
+
+
+
+:
+
+
+ 
+
+
+translate3d
+
+
+
+
+(0%
+,
+25%,
+0)
+rotate
+
+
+
+
+(20
+deg
+
+
+);
+transform
+
+
+
+
+:
+
+
+ 
+
+
+translate3d
+
+
+
+
+(0%
+,
+25%,
+0)
+rotate
+
+
+
+
+(20
+deg
+
+
+);
+}
+50%
+{
+-webkit-transform
+
+
+
+
+:
+
+
+ 
+
+
+translate3d
+
+
+
+
+(0%
+,
+-15%,
+0)
+rotate
+
+
+
+
+(0
+deg
+
+
+);
+transform
+
+
+
+
+:
+
+
+ 
+
+
+translate3d
+
+
+
+
+(0%
+,
+-15%,
+0)
+rotate
+
+
+
+
+(0
+deg
+
+
+);
+}
+70%
+{
+-webkit-transform
+
+
+
+
+:
+
+
+ 
+
+
+translate3d
+
+
+
+
+(0%
+,
+0%,
+0)
+rotate
+
+
+
+
+(0
+deg
+
+
+);
+transform
+
+
+
+
+:
+
+
+ 
+
+
+translate3d
+
+
+
+
+(0%
+,
+0%,
+0)
+rotate
+
+
+
+
+(0
+deg
+
+
+);
+}
+}
+@
+-webkit-keyframes box-bowtie-right { 0%, 50%, 75% {
+	-webkit-transform: translateX(0%) rotate(90deg) skew(10deg, 10deg);
+	transform: translateX(0%) rotate(90deg) skew(10deg, 10deg);
+}
+
+90%,
+100%
+{
+-webkit-transform
+
+
+
+
+:
+
+
+ 
+
+
+translate
+
+
+
+
+(-50%
+,
+-15%)
+rotate
+
+
+
+
+(45
+deg
+
+
+)
+skew
+
+
+
+
+(10
+deg
+,
+10
+deg
+
+
+
+
+);
+transform
+
+
+
+
+:
+
+
+ 
+
+
+translate
+
+
+
+
+(-50%
+,
+-15%)
+rotate
+
+
+
+
+(45
+deg
+
+
+)
+skew
+
+
+
+
+(10
+deg
+,
+10
+deg
+
+
+
+
+);
+box-shadow
+
+
+
+
+:
+
+
+ 
+
+
+0
+px
+
+
+ 
+
+
+4
+px
+
+
+ 
+
+
+8
+px
+
+
+ 
+
+
+-4
+px
+
+
+ 
+
+
+rgba
+
+
+
+
+(0
+,
+0,
+0,
+0
+.3
+
+
+
+
+);
+}
+}
+@
+keyframes box-bowtie-right { 0%, 50%, 75% {
+	-webkit-transform: translateX(0%) rotate(90deg) skew(10deg, 10deg);
+	transform: translateX(0%) rotate(90deg) skew(10deg, 10deg);
+}
+
+90%,
+100%
+{
+-webkit-transform
+
+
+
+
+:
+
+
+ 
+
+
+translate
+
+
+
+
+(-50%
+,
+-15%)
+rotate
+
+
+
+
+(45
+deg
+
+
+)
+skew
+
+
+
+
+(10
+deg
+,
+10
+deg
+
+
+
+
+);
+transform
+
+
+
+
+:
+
+
+ 
+
+
+translate
+
+
+
+
+(-50%
+,
+-15%)
+rotate
+
+
+
+
+(45
+deg
+
+
+)
+skew
+
+
+
+
+(10
+deg
+,
+10
+deg
+
+
+
+
+);
+box-shadow
+
+
+
+
+:
+
+
+ 
+
+
+0
+px
+
+
+ 
+
+
+4
+px
+
+
+ 
+
+
+8
+px
+
+
+ 
+
+
+-4
+px
+
+
+ 
+
+
+rgba
+
+
+
+
+(0
+,
+0,
+0,
+0
+.3
+
+
+
+
+);
+}
+}
+@
+-webkit-keyframes box-bowtie-left { 0% {
+	-webkit-transform: translateX(-100%) rotate(0deg) skew(10deg, 10deg);
+	transform: translateX(-100%) rotate(0deg) skew(10deg, 10deg);
+}
+
+50%,
+75%
+{
+-webkit-transform
+
+
+
+
+:
+
+
+ 
+
+
+translate
+
+
+
+
+(-50%
+,
+-15%)
+rotate
+
+
+
+
+(45
+deg
+
+
+)
+skew
+
+
+
+
+(10
+deg
+,
+10
+deg
+
+
+
+
+);
+transform
+
+
+
+
+:
+
+
+ 
+
+
+translate
+
+
+
+
+(-50%
+,
+-15%)
+rotate
+
+
+
+
+(45
+deg
+
+
+)
+skew
+
+
+
+
+(10
+deg
+,
+10
+deg
+
+
+
+
+);
+}
+90%,
+100%
+{
+-webkit-transform
+
+
+
+
+:
+
+
+ 
+
+
+translateX
+
+
+
+
+(-100%)
+rotate
+
+
+
+
+(0
+deg
+
+
+)
+skew
+
+
+
+
+(10
+deg
+,
+10
+deg
+
+
+
+
+);
+transform
+
+
+
+
+:
+
+
+ 
+
+
+translateX
+
+
+
+
+(-100%)
+rotate
+
+
+
+
+(0
+deg
+
+
+)
+skew
+
+
+
+
+(10
+deg
+,
+10
+deg
+
+
+
+
+);
+}
+}
+@
+keyframes box-bowtie-left { 0% {
+	-webkit-transform: translateX(-100%) rotate(0deg) skew(10deg, 10deg);
+	transform: translateX(-100%) rotate(0deg) skew(10deg, 10deg);
+}
+50%,
+75%
+{
+-webkit-transform
+
+
+
+
+:
+
+
+ 
+
+
+translate
+
+
+
+
+(-50%
+,
+-15%)
+rotate
+
+
+
+
+(45
+deg
+
+
+)
+skew
+
+
+
+
+(10
+deg
+,
+10
+deg
+
+
+
+
+);
+transform
+
+
+
+
+:
+
+
+ 
+
+
+translate
+
+
+
+
+(-50%
+,
+-15%)
+rotate
+
+
+
+
+(45
+deg
+
+
+)
+skew
+
+
+
+
+(10
+deg
+,
+10
+deg
+
+
+
+
+);
+}
+90%,
+100%
+{
+-webkit-transform
+
+
+
+
+:
+
+
+ 
+
+
+translateX
+
+
+
+
+(-100%)
+rotate
+
+
+
+
+(0
+deg
+
+
+)
+skew
+
+
+
+
+(10
+deg
+,
+10
+deg
+
+
+
+
+);
+transform
+
+
+
+
+:
+
+
+ 
+
+
+translateX
+
+
+
+
+(-100%)
+rotate
+
+
+
+
+(0
+deg
+
+
+)
+skew
+
+
+
+
+(10
+deg
+,
+10
+deg
+
+
+
+
+);
+}
+}
+</style>
+</head>
+<body>
+	<div ng-controller="banHangControllerOffline"
+		class="container-fluid col-lg-12 pl-0 pr-0">
+
+
+		<!-- <div class="col-12 mt-5 d-flex justify-content-center">
+	      <div class="box">
+	        <div class="box-body">
+	          <img class="img" src="https://via.placeholder.com/150"/>
+	          <div class="box-lid">
+	            
+	            <div class="box-bowtie"></div>
+	            
+	          </div>
+	        </div>
+	      </div>
+	    </div> -->
+
+
+		<div class="col-lg-12 title-offline">
+			<div>
+				<a title="Trang chủ" class="btn" style="font-size: 25px;"
+					href="quantri/trang-chu"> <i
+					class="fas fa-home"></i>
+				</a> <a title="Chọn chi nhánh" class="btn" style="font-size: 25px;"
+					href="#" ng-click="openDialogCategoryInventory()"> <i
+					class="fas fa-code-branch"></i>
+				</a> <a title="Thiết lập in" class="btn" style="font-size: 25px;"
+					href="#" ng-click="openDialogThietLapIn()"> <i
+					class="fas fa-print"></i>
+				</a> <a title="Tải thiết lập bán hàng công nợ" class="btn"
+					style="font-size: 25px;" href="#" ng-click="taiBanHangCongNo()">
+					<i class="fas fa-hand-holding-usd"></i>
+				</a>
+				
+				<a title="Mở màn hình khách hàng"
+				   class="btn"
+				   style="font-size: 25px;"
+				   href="customer_display.xhtml"
+				   target="_blank">
+				   <i class="fas fa-desktop"></i>
+				</a>
+				
+				<button ng-click="sendToCustomer()">Gửi sang màn hình khách hàng</button>
+
+			</div>
+			<h1>{{title}}</h1>
+			<a class="btn btn-danger" href="logout.html"><i
+				class="fas fa-sign-out-alt"></i>Đăng xuất</a>
+		</div>
+		<div class="col-lg-12" style="padding: 0;">
+			<hr class="separator-line" style="margin: 0px 0;" />
+		</div>
+		<form>
+			<toast></toast>
+		</form>
+		<dialog id="myDialog"
+			style="border: none;border-radius: 20px;font-size: 12px;">
+		<div class="loader2"></div>
+		<p>Đang tải.</p>
+		</dialog>
+
+		<div ng-show="taiToanBoDuLieu"
+			style="width: 100%; float: left; min-height: 500px;">
+			<button style="position: absolute; z-index: 1;" id="btnUpdateView"
+				ng-click="mouseupCus()" ng-style="{'opacity':'0'}"></button>
+			<div class="col-lg-9"
+				style="padding-bottom: 10px; background: #237fcd; padding-top: 10px;">
+				<span
+					style="display: flex; justify-content: flex-start; flex-direction: row; align-items: flex-start; flex-wrap: nowrap; width: 100%;">
+					<button ng-click="openCamera()" class="btn btn-info ml-2"
+						title="Test chức năng cam">
+						<i class="fas fa-camera"></i>
+					</button>
+					<button id="btnCanDienTu" ng-keyup="handleKeyUpEnter($event)"
+						ng-click="onF10()" class="btn btn-primary" title="Cân điện tử"
+						ng-style="{'opacity': canDienTu ? '1' : '0.5'}">
+						<i class="fas fa-weight"></i>
+					</button>
+
+					<button ng-click="openDialogHuongDan()" class="btn btn-info ml-2"
+						title="Các phím tắt chức năng">
+						<i class="fas fa-info-circle"></i>
+					</button>
+					<button ng-click="addTab()" class="btn btn-primary ml-2"
+						title="Thêm hóa đơn">
+						<i class="fas fa-file-invoice"></i>
+					</button>
+
+					<div class="input-group" style="flex-wrap: nowrap;">
+						<div class="input-group-prepend">
+							<span class="input-group-text"
+								style="color: lightgray; background: white; border-radius: unset;">
+								<i class="fa fa-search"></i>
+							</span>
+						</div>
+						<div style="width: 100%; float: left;">
+							<input id="autoComplete_product" type="text"
+								ng-model="selectedItem" ng-keyup="handleKeyUpEnter($event)"
+								placeholder="Tìm sản phẩm, nhập tên hoặc mã (F3)"
+								ng-minlength="3"
+								uib-typeahead="item as item.codekiot for item in productLixsFilterItem($viewValue) | limitTo:30"
+								typeahead-template-url="customPopupTemplateProduct.xhtml"
+								class="form-control" typeahead-show-hint="true"
+								ng-model-options="{ debounce: 300 }" typeahead-min-length="3"
+								typeahead-on-select="onItemSelectedProduct($item)"
+								style="box-shadow: unset; border-radius: unset;" />
+						</div>
+					</div>
+
+					<div style="width: 500px;" class="btn-group"
+						ng-class='{openSplitButton: openSplitButton}'
+						ng-show="(invoiceNumOffline != 0)"
+						title="Các hóa đơn offline đã lưu để đồng bộ">
+						<button type="button" class="btn btn-danger"
+							ng-click="syncInvoiceOffline()">
+							<i class="fas fa-sync-alt"></i> Có {{invoiceNumOffline}} hóa đơn
+							cần đồng bộ
+						</button>
+						<button type="button" class="btn dropdown-toggle btn-danger"
+							data-toggle="dropdown"
+							style="border-left-color: white !important;"
+							ng-click="openSplitButton=!openSplitButton">
+							<span class="caret"></span>
+						</button>
+						<ul class="dropdown-menu btn-danger"
+							style="display: block; width: 100%;" ng-show="openSplitButton">
+							<li
+								style="width: 100%; display: block; text-align: right; padding-right: 15px;">
+								<a style="color: white;" href="#"
+								ng-click="openInvoiceOffline()">Xem chi tiết</a>
+							</li>
+						</ul>
+					</div>
+
+				</span>
+				
+				<div id="divCamera" class="col-lg-12 div-tab-angular"
+					style="border: 2px solid; border-color: #237fcd; padding-left: 2px; padding-right: 2px;">
+					<div ng-show="(openCam)">
+						<h2>Camera Viewer</h2>
+					    <video id="video" autoplay="autoplay" playsinline="playsinline" loop="loop"></video>
+					    <button ng-click="startCamera()">Start Camera</button>
+					    <button ng-click="takePhoto()">Take Photo</button>
+					    <button ng-click="mockImage()">Start Mock Video</button>
+					    <canvas id="canvas"></canvas>
+					</div>
+				</div>
+				
+			</div>
+			
+			<div class="col-lg-12" style="padding: 0;">
+				<hr class="separator-line" style="margin: 0px 0;" />
+			</div>
+			<div id="divBanHang" class="col-lg-12 div-tab-angular"
+				style="border: 2px solid; border-color: #237fcd; padding-left: 2px; padding-right: 2px;">
+				<form name="outerForm" class="tab-form-demo">
+					<uib-tabset justified="true" active="activeTab"
+						ng-click="onTabSelectBanHang()"> <uib-tab
+						ng-repeat="tab in tabs track by tab.heading" index="tab.stt"
+						active="tab.active"> <!-- <div ng-if="tab.content"> -->
+					<uib-tab-heading> {{ tab.heading }} <a
+						class="btn-remove-tab" ng-click="actionRemoveTabBanHang(tab)"
+						title="Xóa hóa đơn"
+						style="font-size: 12px; width: 27px !important;"><i
+						class="fas fa-times"></i></a> </uib-tab-heading>
+					<div id="divBanHangDetail"
+						style="width: 100%; float: left; padding-bottom: 3px;">
+						<div class="col-lg-9"
+							style="border-radius: 10px; border: 1px solid #ccc; padding: 5px;">
+							<div id="div_table_detail" class="col-lg-12 pl-0 pr-0"
+								style="height: 750px; overflow: auto;">
+								<table style="width: 100%;">
+									<thead>
+										<tr>
+											<th></th>
+											<!-- Add more columns if needed -->
+										</tr>
+									</thead>
+									<tbody>
+										<tr
+											ng-repeat="item in tab.banHangDTO.banHangDetailDTOs track by item.productCokieDTO.codekiot"
+											id="tr_{{$index}}">
+											<td>
+												<div id="divBanHangDetailProduct"
+													style="box-shadow: 0 1px 5px rgb(0 0 0/ 30%); border-radius: 10px; width: 100%; display: block; float: left;"
+													ng-style="{'background': item.soLuongOrGiaFail ? 'lightgoldenrodyellow' : ''}">
+													<div class="col-lg-12 div_item_detail"
+															ng-show="(item.banHangDetailDTOGiaBanThuong != null)">
+															<!-- start tách số lượng khuyến mãi cố đinh -->
+															<div class="col-lg-1 pl-0 pr-0"
+															style="text-align: center;">
+															<span>
+																
+															</span>
+														</div>
+														<!-- <div class="col-lg-12 pl-0 pr-0"
+															style="width: calc(100% - 20px); max-width: calc(100% - 20px);"> -->
+														<div class="col-lg-1"
+															style="text-align: center; display: flex; justify-content: center;">
+															<img class="imagecus img-avatar" title="Nhấn để xem ảnh"
+																ng-click="showImageDialog(item.banHangDetailDTOGiaBanThuong)"
+																ng-src="{{item.banHangDetailDTOGiaBanThuong.productCokieDTO.path}}" />
+														</div>
+														<div class="col-lg-5">
+															<h5 style="margin: 0; font-weight: bold;">{{item.banHangDetailDTOGiaBanThuong.productCokieDTO.codekiot}}</h5>
+															<h6 style="margin: 0;">{{item.banHangDetailDTOGiaBanThuong.productCokieDTO.tenhang}}</h6>
+															<span class="sticker-km" style="position: relative;left: 0;"> <!-- xóa -->
+																Không đạt KM <span>{{item.banHangDetailDTOGiaBanThuong.note}}</span>
+															</span>
+														</div>
+														<div class="col-lg-2"
+															style="text-align: center; text-align: center; width: 115px; max-width: 115px;">
+															<span
+																
+																style="width: 105px;">
+																{{item.banHangDetailDTOGiaBanThuong.productCokieDTO.unit}} </span>
+														</div>
+														<div class="col-lg-3"
+															style="text-align: center; padding: 0; display: flex; align-items: center; justify-content: space-between;">
+															<div
+																style="display: flex; align-items: center; width: 86px; z-index: 1; position: relative;">
+																<!-- giảm quantity -->
+																<div>
+																
+																<p class="mb-0 pb-0"
+																		style="text-decoration: underline;">{{ item.banHangDetailDTOGiaBanThuong.quantity
+																		% 1 === 0 ? (item.banHangDetailDTOGiaBanThuong.quantity | number) : (item.banHangDetailDTOGiaBanThuong.quantity |
+																		number:2) }}</p>
+																			
+																</div>
+																<!-- tăng quantity -->
+															</div>
+
+															<div style="margin-left: 10px;">
+																<!-- giảm giá -->
+																	<p class="mb-0 pb-0"
+																		style="text-decoration: underline;">{{ item.banHangDetailDTOGiaBanThuong.price
+																		% 1 === 0 ? (item.banHangDetailDTOGiaBanThuong.price | number) : (item.banHangDetailDTOGiaBanThuong.price |
+																		number:2) }}</p>
+															</div>
+
+															<span> <!-- <h:outputText style="text-align:center"
+													value="#{item.total}">
+													<f:convertNumber pattern="#,###,##0.###" />
+												</h:outputText> -->
+																<p class="mb-0 pb-0">{{ item.banHangDetailDTOGiaBanThuong.total % 1 === 0 ?
+																	(item.banHangDetailDTOGiaBanThuong.total | number) : (item.banHangDetailDTOGiaBanThuong.total | number:2) }}</p>
+															</span>
+														</div>
+
+														<!-- </div> -->
+															
+															<!-- end tách số lượng khuyến mãi có định -->
+																	
+													</div>
+													<div class="col-lg-12 div_item_detail">
+														<div class="col-lg-1 pl-0 pr-0"
+															style="text-align: center;">
+															<span>
+																<button ng-click="deleteBanHangDetailDTO(item)"
+																	style="background: none; border: none; padding: 0; margin: 0; color: red;">
+																	<i class="fas fa-trash-alt"></i>
+																</button>
+															</span>
+														</div>
+														<!-- <div class="col-lg-12 pl-0 pr-0"
+															style="width: calc(100% - 20px); max-width: calc(100% - 20px);"> -->
+														<div class="col-lg-1"
+															style="text-align: center; display: flex; justify-content: center;">
+															<img class="imagecus img-avatar" title="Nhấn để xem ảnh"
+																ng-click="showImageDialog(item)"
+																ng-src="{{item.productCokieDTO.path}}" />
+														</div>
+														<div class="col-lg-5">
+															<h5 style="margin: 0; font-weight: bold;">{{item.productCokieDTO.codekiot}}</h5>
+															<h6 style="margin: 0; color: red;"
+																ng-show="item.productCokieDTO.barcodeCurrent !== undefined &amp;&amp; item.productCokieDTO.barcodeCurrent !== null">
+																Barcode: {{item.productCokieDTO.barcodeCurrent}}</h6>
+															<h6 style="margin: 0;">{{item.productCokieDTO.tenhang}}</h6>
+															<span class="sticker-km" ng-show="(item.km)"> <!-- xóa -->
+																<button ng-click="openDialogChuongTrinhKm(item)"
+																	style="cursor: pointer; font-size: 20px; color: red; border-color: red; border-radius: 5px;"
+																	title="Chương trình khuyến mãi">
+																	<i class="fas fa-gift"
+																		ng-show="(item.banHangKhuyenMaiDTOs.length == 0)"></i>
+																	<i class="fas fa-box-open"
+																		ng-show="(item.banHangKhuyenMaiDTOs.length > 0)"></i>
+																</button>
+															</span>
+														</div>
+														<div class="col-lg-2"
+															style="text-align: center; text-align: center; width: 115px; max-width: 115px;">
+															<span
+																ng-show="(item.productCokieDTO.productDTO6DetailsCungLoai == null || item.productCokieDTO.productDTO6DetailsCungLoai.length === 0)"
+																style="width: 105px;">
+																{{item.productCokieDTO.unit}} </span>
+															<!-- sản phẩm cùng loại -->
+															<select class="form-control"
+																ng-show="!(item.productCokieDTO.productDTO6DetailsCungLoai == null || item.productCokieDTO.productDTO6DetailsCungLoai.length === 0)"
+																ng-model="item.productCokieDTO.productDTO6Detail"
+																ng-options="opt.unit for opt in item.productCokieDTO.productDTO6DetailsCungLoai"
+																ng-change="selectSanPhamCungLoai(item);">
+															</select>
+														</div>
+														<div class="col-lg-3"
+															style="text-align: center; padding: 0; display: flex; align-items: center; justify-content: space-between;">
+															<div
+																style="display: flex; align-items: center; width: 86px; z-index: 1; position: relative;">
+																<!-- giảm quantity -->
+																<div>
+																	<input type="number" step="any"
+																		class="form-control inputfieldcus inputfield_banhang_kiot inputfield_banhang_kiot_khachthanhtoan inputfield_banhang_kiot_quantity"
+																		ng-class="(item.productCokieDTO.quantity >= 0 ? '' : 'inputfield_banhang_kiot_quantity_tonkho_am')"
+																		ng-model="item.quantity"
+																		ng-change="changeQuantityDetail(item)"
+																		/>
+																</div>
+																<!-- tăng quantity -->
+															</div>
+
+															<div style="margin-left: 10px;">
+																<!-- giảm giá -->
+																<button
+																	uib-popover-template="dynamicPopoverBanHangDetail.templateUrl"
+																	popover-title="{{dynamicPopoverBanHangDetail.banHangDetailDTO.productCokieDTO.tenhang}}"
+																	type="button" class="btn btn-default"
+																	popover-placement="bottom"
+																	popover-trigger="'outsideClick'"
+																	popover-append-to-body="appendToBody"
+																	ng-click="selectBanHangDetailDTO(item)">
+																	<p class="mb-0 pb-0"
+																		style="text-decoration: underline;">{{ item.price
+																		% 1 === 0 ? (item.price | number) : (item.price |
+																		number:2) }}</p>
+																</button>
+																<br /> <span ng-show="(item.typeDiscount == VND)"
+																	style="color: red;">
+																	<p class="mb-0 pb-0" ng-show="(item.discount != 0)">{{
+																		item.discount % 1 === 0 ? (item.discount | number) :
+																		(item.discount | number:2) }} đ</p>
+
+																</span> <span ng-show="(item.typeDiscount == PERCENT)"
+																	style="color: red;">
+																	<p class="mb-0 pb-0"
+																		ng-show="(item.percentDiscount != 0)">{{
+																		item.percentDiscount % 1 === 0 ? (item.percentDiscount
+																		| number) : (item.percentDiscount | number:2) }} %</p>
+																</span>
+															</div>
+
+															<span> <!-- <h:outputText style="text-align:center"
+													value="#{item.total}">
+													<f:convertNumber pattern="#,###,##0.###" />
+												</h:outputText> -->
+																<p class="mb-0 pb-0">{{ item.total % 1 === 0 ?
+																	(item.total | number) : (item.total | number:2) }}</p>
+															</span>
+														</div>
+
+														<!-- </div> -->
+
+
+
+													</div>
+													<div>
+														<!-- khuyến mãi -->
+														<table style="width: 100%;">
+															<thead>
+																<tr>
+																	<th></th>
+																	<!-- Add more columns if needed -->
+																</tr>
+															</thead>
+															<tbody>
+																<tr
+																	ng-repeat="item_r_km in item.banHangKhuyenMaiDTOs track by item_r_km.chuongTrinhKhuyenMaiId">
+																	<td>
+																		<div class="col-lg-12 pl-0 pr-0 pb-2"
+																			ng-show="(item_r_km.chuongTrinhKhuyenMaiName != null)">
+																			<button
+																				uib-popover-template="dynamicPopoverChuongTrinhKm.templateUrl"
+																				popover-title="{{dynamicPopoverChuongTrinhKm.banHangDetailDTO.productCokieDTO.tenhang}}"
+																				type="button" popover-trigger="'outsideClick'"
+																				class="btn btn-default text-chuong-trinh-km"
+																				popover-placement="bottom-left"
+																				ng-click="selectChuongTrinhKhuyenMai(item,item_r_km)">
+																				<p class="mb-0 pb-0"
+																					style="text-decoration: underline;">{{item_r_km.chuongTrinhKhuyenMaiName}}</p>
+																			</button>
+																			<div style="padding: 0;">
+																				<ul style="list-style-type: none;">
+																					<li
+																						ng-repeat="item_r_kmd in item_r_km.banHangKhuyenMaiDetailDTOs track by item_r_kmd.productCokieDTO.codekiot">
+																						<div
+																							style="display: flex; width: 100%; float: left;">
+																							<div class="col-lg-1" style="text-align: center;">
+																							</div>
+																							<div class="col-lg-2" style="text-align: center;">
+																								<span>
+																									{{item_r_kmd.productCokieDTO.codekiot}} </span>
+																							</div>
+																							<div class="col-lg-4">
+																								<h6 style="margin: 0;">{{item_r_kmd.productCokieDTO.tenhang}}
+																								</h6>
+																								<span class="sticker-km">KM</span>
+																							</div>
+																							<div class="col-lg-1"
+																								style="text-align: center; text-align: center; width: 115px; max-width: 115px;">
+																								<span style="width: 105px; display: block;">
+																									{{item_r_kmd.productCokieDTO.unit}} </span>
+																							</div>
+																							<div class="col-lg-1"
+																								style="text-align: center; padding: 0;">
+																								<div
+																									style="width: 86px; z-index: 1; position: relative;">
+																									<p class="mb-0 pb-0">{{ item_r_kmd.quantity
+																										% 1 === 0 ? (item_r_kmd.quantity | number) :
+																										(item_r_kmd.quantity | number:2) }}</p>
+																								</div>
+																							</div>
+																							<div class="col-lg-1" style="text-align: right;">
+																								<p class="mb-0 pb-0"
+																									style="text-align: center; text-decoration: underline;">{{
+																									item_r_kmd.price % 1 === 0 ? (item_r_kmd.price
+																									| number) : (item_r_kmd.price | number:2) }}</p>
+																								<div>
+																									<p class="mb-0 pb-0"
+																										style="text-align: center; text-decoration: line-through; color: #FF2F86;">{{
+																										item_r_kmd.unitPrice % 1 === 0 ?
+																										(item_r_kmd.unitPrice | number) :
+																										(item_r_kmd.unitPrice | number:2) }}</p>
+																								</div>
+																							</div>
+																							<div class="col-lg-2" style="text-align: center;">
+																								<p class="mb-0 pb-0" style="text-align: center;">{{
+																									item_r_kmd.total % 1 === 0 ? (item_r_kmd.total
+																									| number) : (item_r_kmd.total | number:2) }}</p>
+																							</div>
+																						</div>
+																					</li>
+																				</ul>
+																			</div>
+																		</div>
+																	</td>
+																</tr>
+															</tbody>
+														</table>
+													</div>
+												</div>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+							<!-- phần hàng khuyến mãi theo hóa đơn -->
+							<div class="col-lg-12"
+								ng-show="(tab.banHangDTO.banHangKhuyenMaiDTOHD.length > 0)">
+								<h5 style="color: #FF2F86;">Khuyến mãi hóa đơn</h5>
+								<div class="col-lg-12" style="padding-left: 0;">
+									<hr class="separator-line" />
+								</div>
+								<table style="width: 100%;">
+									<thead>
+										<tr>
+											<th></th>
+											<!-- Add more columns if needed -->
+										</tr>
+									</thead>
+									<tbody>
+										<tr
+											ng-repeat="item_r_kmHD in tab.banHangDTO.banHangKhuyenMaiDTOHD track by item_r_kmHD.chuongTrinhKhuyenMaiId">
+											<td>
+												<div class="col-lg-12 pl-0 pr-0 pb-2">
+													<div style="padding-left: 30px;">
+														<h5 style="color: steelblue !important">{{item_r_kmHD.chuongTrinhKhuyenMaiName}}</h5>
+														<div>
+															<!-- khuyến mãi -->
+															<table style="width: 100%;">
+																<thead>
+																	<tr>
+																		<th></th>
+																		<!-- Add more columns if needed -->
+																	</tr>
+																</thead>
+																<tbody>
+																	<tr
+																		ng-repeat="item_r_kmd in item_r_kmHD.banHangKhuyenMaiDetailDTOs track by item_r_kmd.productCokieDTO.codekiot">
+																		<td>
+																			<div class="col-lg-12 pl-0 pr-0 pb-2">
+																				<div
+																					style="display: flex; width: 100%; float: left;">
+																					<div class="col-lg-1" style="text-align: center;">
+																					</div>
+																					<div class="col-lg-2" style="text-align: center;">
+																						<span>
+																							{{item_r_kmd.productCokieDTO.codekiot}} </span>
+																					</div>
+																					<div class="col-lg-4">
+																						<h6 style="margin: 0;">{{item_r_kmd.productCokieDTO.tenhang}}
+																						</h6>
+																						<span class="sticker-km">KM</span>
+																					</div>
+																					<div class="col-lg-1"
+																						style="text-align: center; text-align: center; width: 115px; max-width: 115px;">
+																						<span style="width: 105px; display: block;">
+																							{{item_r_kmd.productCokieDTO.unit}} </span>
+																					</div>
+																					<div class="col-lg-1"
+																						style="text-align: center; padding: 0;">
+																						<div
+																							style="width: 86px; z-index: 1; position: relative;">
+																							<p class="mb-0 pb-0">{{ item_r_kmd.quantity %
+																								1 === 0 ? (item_r_kmd.quantity | number) :
+																								(item_r_kmd.quantity | number:2) }}</p>
+																						</div>
+																					</div>
+																					<div class="col-lg-1" style="text-align: right;">
+																						<p class="mb-0 pb-0"
+																							style="text-align: center; text-decoration: underline;">{{
+																							item_r_kmd.price % 1 === 0 ? (item_r_kmd.price |
+																							number) : (item_r_kmd.price | number:2) }}</p>
+																						<div>
+																							<p
+																								ng-show="(VND === item_r_kmd.typeDiscount || item_r_kmd.typeDiscount === undefined || item_r_kmd.typeDiscount === null)"
+																								class="mb-0 pb-0"
+																								style="text-align: center; text-decoration: line-through; color: #FF2F86;">{{
+																								item_r_kmd.unitPrice % 1 === 0 ?
+																								(item_r_kmd.unitPrice | number) :
+																								(item_r_kmd.unitPrice | number:2) }}</p>
+																							<p
+																								ng-show="(PERCENT === item_r_kmd.typeDiscount)"
+																								class="mb-0 pb-0"
+																								style="text-align: center; text-decoration: line-through; color: #FF2F86;">{{
+																								item_r_kmd.percentDiscount % 1 === 0 ?
+																								(item_r_kmd.percentDiscount | number) :
+																								(item_r_kmd.percentDiscount | number:2) }}%</p>
+																						</div>
+																					</div>
+																					<div class="col-lg-2" style="text-align: center;">
+																						<p class="mb-0 pb-0" style="text-align: center;">{{
+																							item_r_kmd.total % 1 === 0 ? (item_r_kmd.total |
+																							number) : (item_r_kmd.total | number:2) }}</p>
+																					</div>
+																				</div>
+																			</div>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+														</div>
+													</div>
+												</div>
+											</td>
+										</tr>
+									</tbody>
+
+								</table>
+
+							</div>
+
+						</div>
+						<div class="col-lg-3"
+							style="min-height: 760px;height:-webkit-fill-available; padding-left: 5px; padding-right: 2px; top: -102px; background: white; z-index: 1;">
+							<div class="col-lg-12"
+								style="border-radius: 10px; border: 1px solid #ccc; padding: 2px; height: 100%;">
+								<div class="d-flex flex-column h-100">
+									<div>
+										<!-- Your content here -->
+										<div class="col-lg-12" style="display: flex;">
+											Ngày
+											<p class="ml-1 mb-0 pb-0">{{ currentTime |
+												date:'dd/MM/yyyy HH:mm:ss' }}</p>
+
+											<p style="display: none;" class="ml-1 mb-0 pb-0">{{
+												tab.banHangDTO.date | date:'dd/MM/yyyy HH:mm:ss' }}</p>
+										</div>
+										<div class="col-lg-12">
+											<hr class="separator-line" />
+										</div>
+										<div class="col-lg-12">
+											<p class="mb-0"
+												style="border-style: groove; padding: 5px; border-radius: 5px;">{{tab.banHangDTO.accountDTO.memberName}}</p>
+											<!-- <select disabled="true" class="form-control"
+												style="min-width: 50px !important;"
+												ng-model="tab.banHangDTO.accountDTO"
+												ng-options="opt.memberName for opt in accountDTOs"
+												ng-change="selectAccount(tab);">
+											</select> -->
+										</div>
+										<div class="col-lg-12">
+											<hr class="separator-line" />
+										</div>
+										<div class="col-lg-12" style="display: flex;">
+											<select class="form-control"
+												style="min-width: 50px !important;"
+												ng-model="tab.banHangDTO.pricebookDTO"
+												ng-change="selectPriceBook();">
+												<option ng-value="null">--Bảng giá chung--</option>
+												<option ng-repeat="opt in priceBooks" ng-value="opt">{{opt.name}}</option>
+											</select>
+										</div>
+										<div class="col-lg-12">
+											<hr class="separator-line" />
+										</div>
+										<div class="col-lg-12" style="display: flex;">
+											<select class="form-control"
+												style="min-width: 50px !important;"
+												ng-model="tab.banHangDTO.doiTuongKhachHangDTO"
+												ng-change="selectDoiTuongKhachHangDTO(tab.banHangDTO);">
+												<option value="{{null}}">--Chọn đối tượng khách
+													hàng--</option>
+												<option ng-repeat="opt in doiTuongKhachHangs"
+													value="{{opt}}">{{opt.doiTuongKhachHangName}}</option>
+											</select>
+										</div>
+										<div class="col-lg-12">
+											<hr class="separator-line" />
+										</div>
+										<div class="col-lg-12">
+											<span
+												style="display: flex; align-items: baseline; justify-content: flex-start;">
+												<div style="width: 100%; float: left;">
+													<input id="autoComplete_customer_{{activeTab}}" type="text"
+														placeholder="Tìm khách hàng (F4)" ng-minlength="3"
+														style="margin-bottom: 10px;"
+														ng-model="tab.banHangDTO.customerDTO"
+														uib-typeahead="item as item.name for item in customersFilterItem($viewValue) | limitTo:30"
+														typeahead-template-url="customPopupTemplateCustomer.xhtml"
+														class="form-control" typeahead-show-hint="true"
+														ng-model-options="{ debounce: 200 }"
+														typeahead-min-length="3"
+														typeahead-on-select="onItemSelectedCustomer($item)" />
+												</div>
+												<button ng-click="openDialogAddCustomer()"
+													class="btn btn-info ml-2" ng-disabled="tabIndexChild == 2"
+													title="Thêm khách hàng">
+													<i class="fas fa-plus-circle"></i>
+												</button>
+											</span>
+										</div>
+										<div class="col-lg-12" style="pointer-events: none;">
+											<uib-tabset active="tab.tabIndexChild" justified="true"
+												ng-click="changeTabChild(tab)"> <uib-tab
+												index="0" heading="Hóa đơn"> </uib-tab> <uib-tab index="1"
+												heading="Đặt hàng"> </uib-tab> </uib-tabset>
+										</div>
+										<div class="col-lg-12 pl-0 pr-0 pt-1">
+											<div
+												style="display: block; width: 100%; float: left; margin-bottom: 10px;">
+												<div class="col-lg-7 pr-0"
+													style="display: flex; justify-content: flex-start;">
+													Tổng tiền hàng
+													<p class="mb-0 pb-0" style="text-align: center;">
+														({{tab.banHangDTO.totalQuantity % 1 === 0 ?
+														(tab.banHangDTO.totalQuantity | number) :
+														(tab.banHangDTO.totalQuantity | number:5) }})</p>
+
+													<span class="sticker-km" ng-show="(tab.banHangDTO.km)"
+														style="z-index: 1;"> <!-- xóa -->
+														<button
+															ng-click="openDialogChuongTrinhKmHD(tab.banHangDTO)"
+															style="cursor: pointer; font-size: 20px; color: red; border-color: red; border-radius: 5px;"
+															title="Chương trình khuyến mãi trên hóa đơn">
+															<i class="fas fa-gift"></i>
+														</button>
+													</span>
+												</div>
+												<div class="col-lg-5">
+													<div style="float: right">
+														<p class="mb-0 pb-0"
+															style="text-align: center; font-size: 18px;">
+															{{tab.banHangDTO.total % 1 === 0 ? (tab.banHangDTO.total
+															| number) : (tab.banHangDTO.total | number:5) }}</p>
+													</div>
+												</div>
+												<div class="col-lg-12"
+													style="color: red; font-weight: bold;"
+													ng-show="(tab.banHangDTO.chuongTrinhKhuyenMaiSelect.length > 0)">
+													Khuyến mãi HĐ <br />
+													<div>
+														<table style="width: 100%;">
+															<thead>
+																<tr>
+																	<th></th>
+																	<!-- Add more columns if needed -->
+																</tr>
+															</thead>
+															<tbody>
+																<tr
+																	ng-repeat="item_r_kmselect in tab.banHangDTO.chuongTrinhKhuyenMaiSelect track by item_r_kmselect.code">
+																	<td>
+																		<div class="col-lg-12 pl-2 pr-0 pb-2"
+																			style="color: lightcoral; font-style: italic; text-decoration: underline;">
+																			{{item_r_kmselect.name}}</div>
+																	</td>
+																</tr>
+															</tbody>
+														</table>
+													</div>
+
+												</div>
+											</div>
+										</div>
+										<div class="col-lg-12">
+											<hr class="separator-line" />
+										</div>
+										<div class="col-lg-12 pl-0 pr-0">
+											<div class="col-lg-6 display_flex_center">
+												Giảm giá
+												<div
+													style="margin-left: 5px; color: steelblue; font-weight: bold;">
+													<div ng-show="(tab.banHangDTO.typeDiscount == PERCENT)">
+														<p class="mb-0 pb-0"
+															style="text-align: center; text-decoration: underline; font-size: 17px;">
+															({{tab.banHangDTO.percentDiscount % 1 === 0 ?
+															(tab.banHangDTO.percentDiscount | number) :
+															(tab.banHangDTO.percentDiscount | number:5) }} %)</p>
+													</div>
+												</div>
+											</div>
+											<div class="col-lg-6 pl-0 pr-0">
+												<div style="float: right">
+													<button
+														uib-popover-template="dynamicPopoverBanHangDTODiscount.templateUrl"
+														popover-title="{{dynamicPopoverBanHangDTODiscount.title}}"
+														type="button" class="btn btn-default text-chuong-trinh-km"
+														popover-placement="bottom-right"
+														popover-trigger="'outsideClick'"
+														popover-append-to-body="appendToBody"
+														ng-click="selectBanHangDTODiscount(tab.banHangDTO)">
+														<p class="mb-0 pb-0"
+															style="text-decoration: underline; font-size: 17px;">
+															{{tab.banHangDTO.discount % 1 === 0 ?
+															(tab.banHangDTO.discount | number) :
+															(tab.banHangDTO.discount | number:5) }}</p>
+													</button>
+												</div>
+											</div>
+										</div>
+										<div class="col-lg-12">
+											<hr class="separator-line" />
+										</div>
+										<!-- hiển thị giảm giá theo nghị quyết số 142/2024  -->
+										<div class="col-lg-12" ng-if="tab.banHangDTO.tuDongChuyenHoaDon">
+											<p class="mb-0 pb-0"
+												style="text-decoration: underline; font-size: 17px;">
+													{{tab.banHangDTO.tongTienChietKhauSPStr}} </p>
+										</div>
+										<!-- thu khác -->
+										<div class="col-lg-12 pl-0 pr-0">
+											<div class="col-lg-6">
+												<span> </span>
+											</div>
+											<div class="col-lg-6"></div>
+										</div>
+
+										<div class="col-lg-12">
+											<hr class="separator-line" />
+										</div>
+										<div class="col-lg-12 pl-0 pr-0">
+											<div class="col-lg-6">
+												<label style="font-weight: bold;">Khách cần trả</label>
+											</div>
+											<div class="col-lg-6" style="text-align: right;">
+												<p class="mb-0 pb-0"
+													style="text-decoration: underline; font-size: 17px;">
+													{{tab.banHangDTO.canTra % 1 === 0 ? (tab.banHangDTO.canTra
+													| number) : (tab.banHangDTO.canTra | number:5) }}</p>
+											</div>
+										</div>
+
+										<div class="col-lg-12 pl-0 pr-0"
+											ng-show="!(tab.banHangDTO.customerDTO == undefined || tab.banHangDTO.customerDTO == null)">
+											<div class="col-lg-12">
+												<hr class="separator-line" />
+											</div>
+											<div class="col-lg-6">
+												<label style="font-weight: bold;">Tính vào công nợ</label>
+											</div>
+											<div class="col-lg-6" style="text-align: right;">
+												<p class="mb-0 pb-0" style="font-size: 17px; color: red;">
+													<label ng-show="banHangCongNo">Được phép</label> <label
+														ng-show="!banHangCongNo">Không được phép</label>
+												</p>
+											</div>
+										</div>
+										<div class="col-lg-12">
+											<hr class="separator-line" />
+										</div>
+										<div class="col-lg-12 pl-0 pr-0">
+											<div class="col-lg-6">
+												<span style="display: flex; align-items: flex-start;">Khách
+													thanh toán (F8)
+													<button ng-show="(tab.banHangDTO.canTra != 0)"
+														ng-click="showHinhThucThanhToan(tab.banHangDTO)"
+														style="cursor: pointer; font-weight: bold; float: right;">
+														<i class="fas fa-credit-card"></i>
+													</button>
+												</span> <span
+													style="display: block; font-size: 12px; color: red; font-weight: bold;">
+													<label>{{tab.banHangDTO.loaiThanhToanNames}}</label>
+												</span>
+											</div>
+											<div class="col-lg-6 pl-0 pr-0">
+												<input id="khachthanhtoan_banhang_{{activeTab}}" type="text"
+													style="text-align: right;"
+													ng-readonly="(tab.banHangDTO.danhSachLoaiThanhToanDTOs.size() > 1)"
+													class="form-control inputfieldcus inputfield_banhang_kiot inputfield_banhang_kiot_khachthanhtoan inputfield_banhang_kiot_quantity"
+													ng-model="tab.banHangDTO.khachDua"
+													ng-keyup="changeKhachThanhToan()"
+													/>
+
+											</div>
+										</div>
+										<div class="col-lg-12 pl-0 pr-0">
+											<div class="col-lg-6">Tiền thừa trả khách</div>
+											<div class="col-lg-6" style="text-align: right;">
+												<p class="mb-0 pb-0"
+													style="text-decoration: underline; font-size: 17px;">
+													{{tab.banHangDTO.tienThua % 1 === 0 ?
+													(tab.banHangDTO.tienThua | number) :
+													(tab.banHangDTO.tienThua | number:5) }}</p>
+											</div>
+										</div>
+										<div class="col-lg-12">
+											<hr class="separator-line" />
+										</div>
+										<div class="col-lg-12 pl-0 pr-0">
+											<textarea rows="3" cols="30" ng-model="tab.banHangDTO.note"
+												style="border-radius: 5px;">
+										</textarea>
+										</div>
+									</div>
+									<!-- The following div will be pushed to the bottom -->
+									<div class="mt-auto">
+										<!-- Bottom-aligned content -->
+										<div class="col-lg-12 pl-0 pr-0">
+											<button ng-click="thanhToan()" id="btn_thanhtoan"
+												class="btn btn-primary btn_thanhtoan"
+												ng-disabled="isButtonDisabled"
+												style="cursor: pointer; font-weight: bold; float: right; background: #237fcd !important; border-color: #237fcd !important;">
+												<i class="fas fa-money-bill"></i> <label
+													ng-show="tab.tabIndexChild == 0"> Thanh toán </label> <label
+													ng-show="tab.tabIndexChild == 1">Đặt hàng</label> (F9)
+											</button>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+					</div>
+					</uib-tab> </uib-tabset>
+
+				</form>
+
+			</div>
+			<div id="dialogHuongDan" class="modal fade">
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<!-- Modal content goes here -->
+						<div class="modal-header">
+							<h4 class="modal-title">Danh sách các phím tắt</h4>
+						</div>
+						<div class="modal-body">
+							<div class="col-lg-2">F1:</div>
+							<div class="col-lg-10">Thêm hóa đơn</div>
+							<div class="col-lg-2">F3:</div>
+							<div class="col-lg-10">Tìm sản phẩm</div>
+							<div class="col-lg-2">F4:</div>
+							<div class="col-lg-10">Tìm khách hàng</div>
+							<div class="col-lg-2">F8:</div>
+							<div class="col-lg-10">Khách thanh toán</div>
+							<div class="col-lg-2">F9:</div>
+							<div class="col-lg-10">Thanh toán/Đặt hàng</div>
+							<div class="col-lg-2">F10:</div>
+							<div class="col-lg-10">Mở/Tắt quét mã vạch cân điện tử</div>
+						</div>
+						<div class="modal-footer">
+							<button ng-click="closeDialogHuongDan()" type="button"
+								class="btn btn-secondary" data-dismiss="modal">Close</button>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div id="dialogDeleteTab" class="modal fade">
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<!-- Modal content goes here -->
+						<div class="modal-header">
+							<h4 class="modal-title">Đóng hóa đơn</h4>
+						</div>
+						<div class="modal-body">
+							<div class="col-lg-12">
+								Thông tin của <span style="color: red; font-weight: bold;">{{tabBanHangRemove.heading}}</span>
+								sẽ không được lưu. Bạn có chắc chắn muốn đóng không?
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button ng-click="removeTabBanHang('close')" type="button"
+								class="btn btn-primary" data-dismiss="modal"
+								style="background-color: #56ad51 !important;">
+								<i class="fas fa-check-square"></i> Xác nhận
+							</button>
+							<button ng-click="closeDialogDeleteTab()" type="button"
+								class="btn btn-secondary" data-dismiss="modal">Close</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div id="dialogChuongTrinhKmHD" class="modal fade">
+				<div class="modal-dialog modal-dialog-km">
+					<div class="modal-content" style="width: 800px;">
+						<!-- Modal content goes here -->
+						<div class="modal-header">
+							<h4 class="modal-title">Chương trình khuyến mãi hóa đơn</h4>
+						</div>
+						<div class="modal-body">
+							<table style="width: 100%;">
+								<thead>
+									<tr>
+										<th style="width: 20px;"></th>
+										<th style="width: 40px;"></th>
+										<th style="width: 200px;">Chương trình khuyến mãi</th>
+										<th style="width: 150px;">Hình thức khuyến mãi</th>
+										<th style="width: 90px;">Quà khuyến mãi</th>
+										<!-- Add more columns if needed -->
+									</tr>
+								</thead>
+								<tbody ng-repeat="item in chuongTrinhKhuyenMailHDs">
+									<tr>
+										<td></td>
+										<td>
+											<div class="checkbox" style="zoom: 1.5;">
+												<label> <input type="checkbox"
+													ng-model="item.choose"
+													ng-change="updateChooseChuongTrinhHD(item)" />
+												</label>
+											</div>
+										</td>
+										<td><label>{{item.code}} - {{item.name}}</label></td>
+										<td>
+											<!-- hình thức --> <label>{{item.hinhThucKhuyenMaiName}}
+												- {{item.hinhThucKhuyenMaiDetailName}}</label> <br /> <label
+											style="display: block; font-style: italic; color: red;">
+												{{item.khuyenMaiNote}} </label> <label
+											ng-show="(item.gioiHanSoLuongKhuyenMai)"
+											style="display: block; font-style: italic; background: lightsalmon; border-radius: 5px;">
+												SL Đã KM {{item.soLuongDaKM}} - SL tối đa KM
+												{{item.soLuongToiDaKM}} </label>
+										</td>
+										<td>
+											<!-- Quà khuyến mãi -->
+											<button id="btnQuaKhuyenMai"
+												ng-click="chonQuaKhuyenMaiHD(item)" class="btn btn-primary"
+												title="Chọn quà khuyến mãi"
+												style="color: black !important; cursor: pointer; padding: 2px; margin-right: 2px; border: 1px solid lightcyan !important; border-radius: 5px; background: lightcyan !important;">
+												<i class="fas fa-gifts"></i> Chọn quà khuyến mãi
+											</button>
+										</td>
+									</tr>
+									<tr>
+										<td colspan="5">
+											<table style="width: 100%;">
+												<thead>
+													<tr>
+														<th></th>
+														<th></th>
+														<th style="width: 80px;"></th>
+														<!-- Add more columns if needed -->
+													</tr>
+												</thead>
+												<tbody>
+													<tr ng-repeat="item_detail in item.productDTO8sTang">
+														<th></th>
+														<td>{{ item_detail.nameView }}</td>
+														<td><input type="number"
+															class="form-control inputfieldcus inputfield_banhang_kiot inputfield_banhang_kiot_khachthanhtoan inputfield_banhang_kiot_quantity"
+															ng-model="item_detail.quantityKm"
+															ng-change="changeQuantityKmHoaDon(item,item_detail)" /></td>
+													</tr>
+												</tbody>
+											</table>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<div class="modal-footer">
+							<button ng-click="chooseChuongTrinhKmHD()" type="button"
+								class="btn btn-primary" data-dismiss="modal"
+								style="background-color: #56ad51 !important;">
+								<i class="fas fa-check-square"></i> Tiếp tục
+							</button>
+							<button ng-click="closeChuongtrinhkhuyenmaiHD('close')"
+								type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div id="dialogChuongTrinhKm" class="modal fade">
+				<div class="modal-dialog modal-dialog-km">
+					<div class="modal-content" style="width: 800px;">
+						<!-- Modal content goes here -->
+						<div class="modal-header">
+							<h4 class="modal-title">Chương trình khuyến mãi</h4>
+						</div>
+						<div class="modal-body">
+							<table style="width: 100%;">
+								<thead>
+									<tr>
+										<th style="width: 20px;"></th>
+										<th style="width: 40px;"></th>
+										<th style="width: 200px;">Chương trình khuyến mãi</th>
+										<th style="width: 150px;">Hình thức khuyến mãi</th>
+										<th style="width: 90px;">Quà khuyến mãi</th>
+										<!-- Add more columns if needed -->
+									</tr>
+								</thead>
+								<tbody ng-repeat="item in chuongTrinhKhuyenMails">
+									<tr>
+										<td></td>
+										<td>
+											<div class="checkbox" style="zoom: 1.5;">
+												<label> <input type="checkbox"
+													ng-model="item.choose"
+													ng-change="updateChooseChuongTrinh(item)" />
+												</label>
+											</div>
+										</td>
+										<td><label>{{item.code}} - {{item.name}}</label></td>
+										<td>
+											<!-- hình thức --> <label>{{item.hinhThucKhuyenMaiName}}
+												- {{item.hinhThucKhuyenMaiDetailName}}</label> <br /> <label
+											style="display: block; font-style: italic; color: red;">
+												{{item.khuyenMaiNote}} </label>
+										</td>
+										<td>
+											<!-- Quà khuyến mãi -->
+											<button id="btnQuaKhuyenMai"
+												ng-click="chonQuaKhuyenMai(item)" class="btn btn-primary"
+												title="Chọn quà khuyến mãi"
+												style="color: black !important; cursor: pointer; padding: 2px; margin-right: 2px; border: 1px solid lightcyan !important; border-radius: 5px; background: lightcyan !important;">
+												<i class="fas fa-gifts"></i> Chọn quà khuyến mãi
+											</button>
+										</td>
+									</tr>
+									<tr>
+										<td colspan="5">
+											<table style="width: 100%;">
+												<thead>
+													<tr>
+														<th></th>
+														<th></th>
+														<th style="width: 80px;"></th>
+														<!-- Add more columns if needed -->
+													</tr>
+												</thead>
+												<tbody>
+													<tr ng-repeat="item_detail in item.productDTO8sTang">
+														<th></th>
+														<td>{{ item_detail.nameView }}</td>
+														<td><input type="number"
+															class="form-control inputfieldcus inputfield_banhang_kiot inputfield_banhang_kiot_khachthanhtoan inputfield_banhang_kiot_quantity"
+															ng-model="item_detail.quantityKm" /></td>
+													</tr>
+												</tbody>
+											</table>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<div class="modal-footer">
+							<button ng-click="chooseChuongTrinhKm()" type="button"
+								class="btn btn-primary" data-dismiss="modal"
+								style="background-color: #56ad51 !important;">
+								<i class="fas fa-check-square"></i> Tiếp tục
+							</button>
+							<button ng-click="closeChuongtrinhkhuyenmai('close')"
+								type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div id="dlg_chonhangkhuyenmaihd_sanpham" class="modal fade">
+				<div class="modal-dialog modal-dialog-km">
+					<div class="modal-content" style="width: 600px;">
+						<!-- Modal content goes here -->
+						<div class="modal-header">
+							<h4 class="modal-title">Chọn hàng khuyến mãi</h4>
+						</div>
+						<div class="modal-body">
+							<input type="text" style="width: 100%;"
+								ng-model="searchTextProductDTO8ChonHangKhuyenMaisHD"
+								placeholder="Nhập tên hoặc mã sản phẩm" />
+							<div class="col-lg-12" style="height: 400px; overflow: auto;">
+								<table style="width: 100%;">
+									<thead>
+										<tr>
+											<th></th>
+											<!-- Add more columns if needed -->
+										</tr>
+									</thead>
+									<tbody
+										ng-repeat="item in productDTO8ChonHangKhuyenMaisHD | filter:searchTextProductDTO8ChonHangKhuyenMaisHD">
+										<tr>
+											<td>
+												<div
+													style="display: flex; align-items: flex-start; width: 100%; float: left;">
+													<div style="float: left;">
+														<!-- hình -->
+														<img class="imagecus img-avatar" ng-src="{{item.path}}" />
+													</div>
+													<div style="width: 350px; float: left;">
+														<!-- thông tin -->
+														<h5 style="font-weight: bold; white-space: initial;">
+															{{item.codekiot}} - {{item.name}} - <span
+																style="color: steelblue;">{{item.unit}}</span>
+														</h5>
+														<h6>Tồn kho: {{item.inventory % 1 === 0 ?
+															(item.inventory | number) : (item.inventory | number:5)
+															}}</h6>
+													</div>
+													<div style="width: 100px; float: left;">
+														<div>{{item.unitPrice % 1 === 0 ? (item.unitPrice |
+															number) : (item.unitPrice | number:5) }}</div>
+														<div class="checkbox" style="zoom: 1.5;">
+															<label> <input type="checkbox"
+																ng-model="item.choose" />
+															</label>
+														</div>
+													</div>
+												</div>
+												<div class="col-lg-12">
+													<hr class="separator-line" />
+												</div>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+							<div class="col-lg-12">
+								<button ng-click="closeChonHangKhuyenMaiHD('close')"
+									class="btn btn-primary"
+									style="background-color: #9fa2a3 !important; color: white !important; border-color: #9fa2a3 !important;">
+									<i class="fas fa-ban"></i> Bỏ qua
+								</button>
+								<button ng-click="chooseHangKhuyenMaiHD()"
+									class="btn btn-primary"
+									style="background-color: #56ad51 !important;">
+									<i class="fas fa-check-square"></i> Áp dụng
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div id="dlg_chonhangkhuyenmai" class="modal fade">
+				<div class="modal-dialog modal-dialog-km">
+					<div class="modal-content" style="width: 600px;">
+						<!-- Modal content goes here -->
+						<div class="modal-header">
+							<h4 class="modal-title">Chọn hàng khuyến mãi</h4>
+						</div>
+						<div class="modal-body">
+							<input type="text" style="width: 100%;"
+								ng-model="searchTextProductDTO8ChonHangKhuyenMais"
+								placeholder="Nhập tên hoặc mã sản phẩm" />
+							<div class="col-lg-12" style="height: 400px; overflow: auto;">
+								<table style="width: 100%;">
+									<thead>
+										<tr>
+											<th></th>
+											<!-- Add more columns if needed -->
+										</tr>
+									</thead>
+									<tbody
+										ng-repeat="item in productDTO8ChonHangKhuyenMais | filter:searchTextProductDTO8ChonHangKhuyenMais">
+										<tr>
+											<td>
+												<div
+													style="display: flex; align-items: flex-start; width: 100%; float: left;">
+													<div style="float: left;">
+														<!-- hình -->
+														<img class="imagecus img-avatar" ng-src="{{item.path}}" />
+													</div>
+													<div style="width: 350px; float: left;">
+														<!-- thông tin -->
+														<h5 style="font-weight: bold; white-space: initial;">
+															{{item.codekiot}} - {{item.name}} - <span
+																style="color: steelblue;">{{item.unit}}</span>
+														</h5>
+														<h6>Tồn kho: {{item.inventory % 1 === 0 ?
+															(item.inventory | number) : (item.inventory | number:5)
+															}}</h6>
+													</div>
+													<div style="width: 100px; float: left;">
+														<div>{{item.price % 1 === 0 ? (item.price | number)
+															: (item.price | number:5) }}</div>
+														<div class="checkbox" style="zoom: 1.5;">
+															<label> <input type="checkbox"
+																ng-model="item.choose" />
+															</label>
+														</div>
+													</div>
+												</div>
+												<div class="col-lg-12">
+													<hr class="separator-line" />
+												</div>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+							<div class="col-lg-12">
+								<button ng-click="closeChonHangKhuyenMai('close')"
+									class="btn btn-primary"
+									style="background-color: #9fa2a3 !important; color: white !important; border-color: #9fa2a3 !important;">
+									<i class="fas fa-ban"></i> Bỏ qua
+								</button>
+								<button ng-click="chooseHangKhuyenMai()" class="btn btn-primary"
+									style="background-color: #56ad51 !important;">
+									<i class="fas fa-check-square"></i> Áp dụng
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div id="dlg_khachthanhtoan" class="modal fade">
+				<div class="modal-dialog modal-dialog-km">
+					<div class="modal-content" style="width: 800px;">
+						<!-- Modal content goes here -->
+						<div class="modal-header">
+							<h4 class="modal-title">Khách thanh toán</h4>
+						</div>
+						<div class="modal-body">
+							<div class="col-lg-12 pl-0 pr-0"
+								style="max-height: 500px; overflow: auto;">
+								<div class="col-lg-12">
+									<div class="col-lg-6 text_dlg_khachthanhtoan">
+										<label>Số tiền</label>
+									</div>
+									<div class="col-lg-6">
+										<input type="text" style="text-align: right;"
+											class="form-control inputfieldcus inputfield_banhang_kiot inputfield_banhang_kiot_sotien"
+											ng-model="thanhToanDTO.soTien"
+											ng-value="formatNumber(thanhToanDTO.soTien)" />
+									</div>
+								</div>
+								<div class="col-lg-12">
+									<hr class="separator-line" />
+								</div>
+								<div class="col-lg-12 giaDeXuats">
+									<div class="col-lg-2 pl-0 pr-0 pb-2"
+										style="width: 145px; max-width: 150px;"
+										ng-repeat="giadexuat in giaDeXuats">
+										<button ng-click="selectGiaDeXuat(giadexuat)"
+											class="btn btn-primary"
+											style="background-color: #56ad51 !important; width: 139px;">
+											<div class="col-lg-12" style="margin-bottom: 5px;">
+												<div class="col-lg-12 giaDeXuat">{{giadexuat % 1 === 0
+													? (giadexuat | number) : (giadexuat | number:5) }}</div>
+											</div>
+										</button>
+									</div>
+								</div>
+								<div class="col-lg-12">
+									<hr class="separator-line" />
+								</div>
+								<div class="col-lg-12 loaiThanhToans">
+									<div class="col-lg-3 pl-0 pr-0 pb-2"
+										ng-repeat="loaithanhtoan in loaiThanhToans">
+										<button ng-click="selectLoaiThanhToan(loaithanhtoan)"
+											class="btn btn-primary"
+											style="background-color: #56ad51 !important;">
+											<div class="col-lg-12" style="margin-bottom: 5px;">
+												<div class="col-lg-12 pl-0 pr-0 giaDeXuat"
+													style="min-width: 120px;">{{loaithanhtoan.name}}</div>
+											</div>
+										</button>
+									</div>
+								</div>
+								<div class="col-lg-12">
+									<hr class="separator-line" />
+								</div>
+								<div class="col-lg-6 text_dlg_khachthanhtoan">
+									<label>Khách cần trả</label>
+								</div>
+								<div class="col-lg-6" style="text-align: right;">
+									{{thanhToanDTO.khachCanTra % 1 === 0 ?
+									(thanhToanDTO.khachCanTra | number) : (thanhToanDTO.khachCanTra
+									| number:5) }}</div>
+								<div
+									ng-show="(thanhToanDTO.danhSachLoaiThanhToanDTOs.length > 0)">
+									<table style="width: 100%;">
+										<thead>
+											<tr>
+												<th></th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr
+												ng-repeat="dsloaithanhtoan in thanhToanDTO.danhSachLoaiThanhToanDTOs">
+												<td>
+													<div class="col-lg-12 div_item_detail">
+														<div class="col-lg-1" style="text-align: center;">
+															<span>
+																<button
+																	ng-click="deleteChonLoaiThanhToan(dsloaithanhtoan)"
+																	class="btn btn-primary"
+																	style="border: none; top: -2px; padding: 0; margin: 0; width: 15px;">
+																	<i class="fas fa-trash-alt"></i>
+																</button>
+															</span>
+														</div>
+														<div class="col-lg-2">
+															<span> {{dsloaithanhtoan.loaiThanhToan.name}} </span>
+														</div>
+														<div class="col-lg-4">
+															<select ng-show="(dsloaithanhtoan.loaiThanhToan.isSTK)"
+																class="form-control selectonmenucus"
+																ng-model="dsloaithanhtoan.taiKhoanNganHang">
+																<option value="{{null}}">Tài khoản ngân hàng</option>
+																<option ng-repeat="opt in taiKhoanNganHangs"
+																	value="{{opt}}">{{opt.stk}}</option>
+															</select>
+															<div
+																ng-show="dsloaithanhtoan.loaiThanhToan.code == 'voucher'">{{dsloaithanhtoan.voucherDetailCode}}</div>
+														</div>
+														<div class="col-lg-3">
+															<select
+																ng-show="(dsloaithanhtoan.loaiThanhToan.code == 'the')"
+																class="form-control selectonmenucus"
+																ng-model="dsloaithanhtoan.mayTinhTien">
+																<option value="{{null}}">Chọn máy</option>
+																<option ng-repeat="opt in mayTinhTiens" value="{{opt}}">{{opt.mayTinhTienName}}</option>
+															</select>
+														</div>
+														<div class="col-lg-2"
+															style="text-align: right; padding: 0;">
+															<h5 style="margin: 0; font-weight: bold !important;">
+																{{dsloaithanhtoan.tienLoaiThanhToan % 1 === 0 ?
+																(dsloaithanhtoan.tienLoaiThanhToan | number) :
+																(dsloaithanhtoan.tienLoaiThanhToan | number:5) }}</h5>
+														</div>
+													</div>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+								<div class="col-lg-12">
+									<hr class="separator-line" />
+								</div>
+								<div class="col-lg-6 text_dlg_khachthanhtoan">
+									<label>Khách thanh toán</label>
+								</div>
+								<div class="col-lg-6" style="text-align: right;">
+									{{thanhToanDTO.khachThanhToan % 1 === 0 ?
+									(thanhToanDTO.khachThanhToan | number) :
+									(thanhToanDTO.khachThanhToan | number:5) }}</div>
+							</div>
+							<div class="col-lg-12">
+								<div style="float: right">
+									<button ng-click="saveKhachThanhToan()" class="btn btn-primary"
+										style="background-color: #56ad51 !important;">
+										<i class="fas fa-check-square"></i>Xong
+									</button>
+									<button ng-click="closeDialogKhachThanhToan('close')"
+										class="btn btn-primary"
+										style="background-color: #9fa2a3 !important; color: white !important; border-color: #9fa2a3 !important;">
+										<i class="fas fa-ban"></i>Bỏ qua
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div id="dlg_choose_voucher" class="modal fade">
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<!-- Modal content goes here -->
+						<div class="modal-header">
+							<h4 class="modal-title">Nhập mã voucher</h4>
+						</div>
+						<div class="modal-body">
+							<div class="col-lg-4">
+								<label>Mã voucher</label> <span class="span-input">*</span>
+							</div>
+							<div class="col-lg-8">
+								<input id="ipt_voucher" type="text"
+									class="form-control inputfieldcus inputfield_banhang_kiot inputfield_banhang_kiot_sotien"
+									ng-model="voucherDetailCode" />
+							</div>
+							<div class="col-lg-12">
+								<button ng-click="apDungVoucher()" class="btn btn-primary"
+									style="background-color: #56ad51 !important;">
+									<i class="fas fa-check-square"></i>Áp dụng
+								</button>
+								<button ng-click="closeChooseVoucher('close')"
+									class="btn btn-primary"
+									style="background-color: #9fa2a3 !important; color: white !important; border-color: #9fa2a3 !important;">
+									<i class="fas fa-ban"></i>Bỏ qua
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div id="dlg_open_invoiceoffline" class="modal fade">
+				<div class="modal-dialog"
+					style="max-width: 900px !important; margin: 1.75rem auto;">
+					<div class="modal-content" style="width: 900px;">
+						<!-- Modal content goes here -->
+						<div class="modal-header">
+							<h4 class="modal-title">Hóa đơn chưa đồng bộ</h4>
+							<button type="button" class="close-banhang-off-dialog"
+								ng-click="closeDialogInvoiceOffline()">
+								<span aria-hidden="true"><i class="fas fa-times"></i></span>
+							</button>
+						</div>
+						<div class="modal-body">
+							<div class="col-lg-12 pl-0 pr-0">
+								<table style="width: 100%;">
+									<thead>
+										<tr>
+											<th style="width: 100px;">Mã hóa đơn</th>
+											<th style="width: 70px;">Tổng tiền</th>
+											<th style="width: 70px;">Cần trả</th>
+											<th style="width: 70px;">Khách đưa</th>
+											<th style="width: 70px;">Tiền thừa</th>
+											<th style="width: 120px;">Thời gian</th>
+										</tr>
+									</thead>
+									<tbody ng-repeat="item in banHangTemps">
+										<tr>
+											<td><a style="color: black; font-weight: bold;" href="#"
+												title="Nhấn để xem chi tiết hóa đơn"
+												ng-click="openInvoiceOfflineDetail(item)">{{item.invoiceCode}}</a></td>
+											<td>{{item.total % 1 === 0 ? (item.total | number) :
+												(item.total | number:5) }}</td>
+											<td>{{item.canTra % 1 === 0 ? (item.canTra | number) :
+												(item.canTra | number:5) }}</td>
+											<td>{{item.khachDua % 1 === 0 ? (item.khachDua | number)
+												: (item.khachDua | number:5) }}</td>
+											<td>{{item.tienThua % 1 === 0 ? (item.tienThua | number)
+												: (item.tienThua | number:5) }}</td>
+											<td>{{ item.date | date:'dd/MM/yyyy HH:mm:ss' }}</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div id="dlg_open_invoiceofflinedetail" class="modal fade">
+				<div class="modal-dialog"
+					style="max-width: 1100px !important; margin: 1.75rem auto;">
+					<div class="modal-content" style="width: 1100px;">
+						<!-- Modal content goes here -->
+						<div class="modal-header">
+							<h4 class="modal-title">
+								Hóa đơn chưa đồng bộ <span style="color: red;">{{banHangDTOOffChoseTemp.invoiceCode}}</span>
+							</h4>
+							<button type="button" class="close-banhang-off-dialog"
+								ng-click="closeDialogInvoiceOfflineDetail()">
+								<span aria-hidden="true"><i class="fas fa-times"></i></span>
+							</button>
+						</div>
+						<div class="modal-body">
+							<div class="col-lg-12 pl-0 pr-0">
+								<div class="col-lg-9"
+									style="border-radius: 10px; border: 1px solid #ccc; padding: 5px;">
+									<div class="col-lg-12 pl-0 pr-0"
+										style="overflow: auto; height: {{banHangDTOOffChoseTemp.banHangKhuyenMaiDTOHD.length&gt; 0? '750px;': '613px;'">
+										<table style="width: 100%;">
+											<thead>
+												<tr>
+													<th></th>
+													<!-- Add more columns if needed -->
+												</tr>
+											</thead>
+											<tbody>
+												<tr
+													ng-repeat="item in banHangDTOOffChoseTemp.banHangDetailDTOs track by item.productCokieDTO.codekiot">
+													<td>
+														<div
+															style="box-shadow: 0 1px 5px rgb(0 0 0/ 30%); border-radius: 10px; width: 100%; display: block; float: left;">
+															<div class="col-lg-12 div_item_detail">
+																<div class="col-lg-1"
+																	style="text-align: center; display: flex; justify-content: center;">
+																	<img class="imagecus img-avatar"
+																		title="Nhấn để xem ảnh"
+																		ng-click="showImageDialog(item)"
+																		ng-src="{{item.productCokieDTO.path}}" />
+																</div>
+																<div class="col-lg-6">
+																	<h5 style="margin: 0; font-weight: bold;">{{item.productCokieDTO.codekiot}}</h5>
+																	<h6 style="margin: 0;">{{item.productCokieDTO.tenhang}}</h6>
+																	<span class="sticker-km" ng-show="(item.km)"> <!-- xóa -->
+																		<i class="fas fa-gift"
+																		ng-show="(item.banHangKhuyenMaiDTOs.length == 0)"></i>
+																		<i class="fas fa-box-open"
+																		ng-show="(item.banHangKhuyenMaiDTOs.length > 0)"></i>
+																	</span>
+																</div>
+																<div class="col-lg-1 pl-0 pr-0"
+																	style="text-align: center; text-align: center; width: 115px; max-width: 115px;">
+																	<span style="width: 105px;">
+																		{{item.productCokieDTO.unit}} </span>
+																</div>
+																<div class="col-lg-4"
+																	style="text-align: center; padding: 0; display: flex; align-items: center; justify-content: space-around; flex-wrap: nowrap;">
+																	<div style="width: 30px;">
+																		<!-- giảm quantity -->
+																		<div>{{item.quantity % 1 === 0 ? (item.quantity
+																			| number) : (item.quantity | number:2) }}</div>
+																		<!-- tăng quantity -->
+																	</div>
+
+																	<div style="margin-left: 10px;">
+																		<!-- giảm giá -->
+																		<p class="mb-0 pb-0"
+																			style="text-decoration: underline;">{{ item.price
+																			% 1 === 0 ? (item.price | number) : (item.price |
+																			number:2) }}</p>
+																		<div></div>
+																		<span ng-show="(item.typeDiscount == VND)"
+																			style="color: red;">
+																			<p class="mb-0 pb-0" ng-show="(item.discount != 0)">{{
+																				item.discount % 1 === 0 ? (item.discount | number) :
+																				(item.discount | number:2) }} đ</p>
+																		</span> <span ng-show="(item.typeDiscount == PERCENT)"
+																			style="color: red;">
+																			<p class="mb-0 pb-0"
+																				ng-show="(item.percentDiscount != 0)">{{
+																				item.percentDiscount % 1 === 0 ?
+																				(item.percentDiscount | number) :
+																				(item.percentDiscount | number:2) }} %</p>
+																		</span>
+																	</div>
+
+																	<span>
+																		<p class="mb-0 pb-0">{{ item.total % 1 === 0 ?
+																			(item.total | number) : (item.total | number:2) }}</p>
+																	</span>
+																</div>
+
+															</div>
+															<div>
+																<!-- khuyến mãi -->
+																<table style="width: 100%;">
+																	<thead>
+																		<tr>
+																			<th></th>
+																			<!-- Add more columns if needed -->
+																		</tr>
+																	</thead>
+																	<tbody>
+																		<tr
+																			ng-repeat="item_r_km in item.banHangKhuyenMaiDTOs track by item_r_km.chuongTrinhKhuyenMaiId">
+																			<td>
+																				<div class="col-lg-12 pl-0 pr-0 pb-2"
+																					ng-show="(item_r_km.chuongTrinhKhuyenMaiName != null)">
+																					<button
+																						uib-popover-template="dynamicPopoverChuongTrinhKm.templateUrl"
+																						popover-title="{{dynamicPopoverChuongTrinhKm.banHangDetailDTO.productCokieDTO.tenhang}}"
+																						type="button" popover-trigger="'outsideClick'"
+																						class="btn btn-default text-chuong-trinh-km"
+																						popover-placement="bottom-left"
+																						ng-click="selectChuongTrinhKhuyenMai(item,item_r_km)">
+																						<p class="mb-0 pb-0"
+																							style="text-decoration: underline;">{{item_r_km.chuongTrinhKhuyenMaiName}}</p>
+																					</button>
+																					<div style="padding: 0;">
+																						<ul style="list-style-type: none;">
+																							<li
+																								ng-repeat="item_r_kmd in item_r_km.banHangKhuyenMaiDetailDTOs track by item_r_kmd.productCokieDTO.codekiot">
+																								<div
+																									style="display: flex; width: 100%; float: left;">
+																									<div class="col-lg-6">
+																										<span>
+																											{{item_r_kmd.productCokieDTO.codekiot}} </span>
+																										<h6 style="margin: 0;">{{item_r_kmd.productCokieDTO.tenhang}}
+																										</h6>
+																										<span class="sticker-km">KM</span>
+																									</div>
+																									<div class="col-lg-1"
+																										style="text-align: center; text-align: center; width: 115px; max-width: 115px;">
+																										<span style="width: 105px; display: block;">
+																											{{item_r_kmd.productCokieDTO.unit}} </span>
+																									</div>
+																									<div class="col-lg-1"
+																										style="text-align: center; padding: 0;">
+																										<div
+																											style="width: 86px; z-index: 1; position: relative;">
+																											<p class="mb-0 pb-0">{{
+																												item_r_kmd.quantity % 1 === 0 ?
+																												(item_r_kmd.quantity | number) :
+																												(item_r_kmd.quantity | number:2) }}</p>
+																										</div>
+																									</div>
+																									<div class="col-lg-1"
+																										style="text-align: right;">
+																										<p class="mb-0 pb-0"
+																											style="text-align: center; text-decoration: underline;">{{
+																											item_r_kmd.price % 1 === 0 ?
+																											(item_r_kmd.price | number) :
+																											(item_r_kmd.price | number:2) }}</p>
+																										<div>
+																											<p class="mb-0 pb-0"
+																												style="text-align: center; text-decoration: line-through; color: #FF2F86;">{{
+																												item_r_kmd.unitPrice % 1 === 0 ?
+																												(item_r_kmd.unitPrice | number) :
+																												(item_r_kmd.unitPrice | number:2) }}</p>
+																										</div>
+																									</div>
+																									<div class="col-lg-2"
+																										style="text-align: center;">
+																										<p class="mb-0 pb-0"
+																											style="text-align: center;">{{
+																											item_r_kmd.total % 1 === 0 ?
+																											(item_r_kmd.total | number) :
+																											(item_r_kmd.total | number:2) }}</p>
+																									</div>
+																								</div>
+																							</li>
+																						</ul>
+																					</div>
+																				</div>
+																			</td>
+																		</tr>
+																	</tbody>
+																</table>
+															</div>
+														</div>
+													</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<!-- phần hàng khuyến mãi theo hóa đơn -->
+									<div class="col-lg-12"
+										ng-show="(banHangDTOOffChoseTemp.banHangKhuyenMaiDTOHD.length > 0)">
+										<h5 style="color: #FF2F86;">Khuyến mãi hóa đơn</h5>
+										<div style="padding-left: 30px;">
+											<div class="col-lg-12" style="padding-left: 0;">
+												<hr class="separator-line" />
+											</div>
+											<div>
+												<table style="width: 100%;">
+													<thead>
+														<tr>
+															<th></th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr
+															ng-repeat="item_r_kmHD in banHangDTOOffChoseTemp.banHangKhuyenMaiDTOHD track by item_r_kmHD.chuongTrinhKhuyenMaiId">
+															<td>
+																<div class="col-lg-12 pl-0 pr-0 pb-2">
+																	<div style="padding-left: 30px;">
+																		<h5 style="color: steelblue !important">{{item_r_kmHD.chuongTrinhKhuyenMaiName}}</h5>
+																	</div>
+																	<div>
+																		<!-- khuyến mãi -->
+																		<table style="width: 100%;">
+																			<thead>
+																				<tr>
+																					<th></th>
+																					<!-- Add more columns if needed -->
+																				</tr>
+																			</thead>
+																			<tbody>
+																				<tr
+																					ng-repeat="item_r_kmd in item_r_kmHD.banHangKhuyenMaiDetailDTOs track by item_r_kmd.productCokieDTO.codekiot">
+																					<td>
+																						<div class="col-lg-12 pl-0 pr-0 pb-2">
+																							<div
+																								style="display: flex; width: 100%; float: left;">
+																								<div class="col-lg-6">
+																									<span>
+																										{{item_r_kmd.productCokieDTO.codekiot}} </span>
+																									<h6 style="margin: 0;">{{item_r_kmd.productCokieDTO.tenhang}}
+																									</h6>
+																									<span class="sticker-km">KM</span>
+																								</div>
+																								<div class="col-lg-1"
+																									style="text-align: center; text-align: center; width: 115px; max-width: 115px;">
+																									<span style="width: 105px; display: block;">
+																										{{item_r_kmd.productCokieDTO.unit}} </span>
+																								</div>
+																								<div class="col-lg-1"
+																									style="text-align: center; padding: 0;">
+																									<div
+																										style="width: 86px; z-index: 1; position: relative;">
+																										<p class="mb-0 pb-0">{{
+																											item_r_kmd.quantity % 1 === 0 ?
+																											(item_r_kmd.quantity | number) :
+																											(item_r_kmd.quantity | number:2) }}</p>
+																									</div>
+																								</div>
+																								<div class="col-lg-1" style="text-align: right;">
+																									<p class="mb-0 pb-0"
+																										style="text-align: center; text-decoration: underline;">{{
+																										item_r_kmd.price % 1 === 0 ? (item_r_kmd.price
+																										| number) : (item_r_kmd.price | number:2) }}</p>
+																									<div>
+																										<p class="mb-0 pb-0"
+																											style="text-align: center; text-decoration: line-through; color: #FF2F86;">{{
+																											item_r_kmd.unitPrice % 1 === 0 ?
+																											(item_r_kmd.unitPrice | number) :
+																											(item_r_kmd.unitPrice | number:2) }}</p>
+																									</div>
+																								</div>
+																								<div class="col-lg-2"
+																									style="text-align: center;">
+																									<p class="mb-0 pb-0"
+																										style="text-align: center;">{{
+																										item_r_kmd.total % 1 === 0 ? (item_r_kmd.total
+																										| number) : (item_r_kmd.total | number:2) }}</p>
+																								</div>
+																							</div>
+																						</div>
+																					</td>
+																				</tr>
+																			</tbody>
+																		</table>
+																	</div>
+
+																</div>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+											</div>
+
+
+										</div>
+									</div>
+								</div>
+								<div class="col-lg-3"
+									style="height: 760px; padding-left: 5px; padding-right: 2px; padding-top: 3px;">
+									<div class="col-lg-12"
+										style="border-radius: 10px; border: 1px solid #ccc; padding: 2px; height: 100%;">
+										<div class="d-flex flex-column h-100">
+											<div>
+												<!-- Your content here -->
+												<div class="col-lg-12" style="display: flex;">
+													Ngày
+													<p class="ml-1 mb-0 pb-0">{{
+														banHangDTOOffChoseTemp.date | date:'dd/MM/yyyy HH:mm:ss'
+														}}</p>
+												</div>
+												<div class="col-lg-12">
+													<hr class="separator-line" />
+												</div>
+												<div class="col-lg-12" style="display: flex;">
+													THU NGÂN
+													<p class="ml-1 mb-0 pb-0">{{banHangDTOOffChoseTemp.accountDTO.memberName}}</p>
+												</div>
+												<div class="col-lg-12" style="display: flex;">
+													{{banHangDTOOffChoseTemp.pricebookDTO.name}}</div>
+												<div class="col-lg-12">
+													<hr class="separator-line" />
+												</div>
+												<div class="col-lg-12">
+													<span
+														style="display: flex; align-items: baseline; justify-content: flex-start;">
+														<div style="width: 100%; float: left;">
+															{{banHangDTOOffChoseTemp.customerDTO.name}}</div>
+													</span>
+												</div>
+												<div class="col-lg-12 pl-0 pr-0 pt-1">
+													<div style="display: block; width: 100%; float: left;">
+														<div class="col-lg-6" style="display: flex;">
+															Tổng tiền hàng
+															<p class="mb-0 pb-0" style="text-align: center;">
+																({{banHangDTOOffChoseTemp.totalQuantity % 1 === 0 ?
+																(banHangDTOOffChoseTemp.totalQuantity | number) :
+																(banHangDTOOffChoseTemp.totalQuantity | number:5) }}</p>
+															) <span class="sticker-km"
+																ng-show="(banHangDTOOffChoseTemp.km)"
+																style="z-index: 1;"> <!-- xóa -->
+															</span>
+														</div>
+														<div class="col-lg-6">
+															<div style="float: right">
+																<p class="mb-0 pb-0"
+																	style="text-align: center; font-size: 18px;">
+																	{{banHangDTOOffChoseTemp.total % 1 === 0 ?
+																	(banHangDTOOffChoseTemp.total | number) :
+																	(banHangDTOOffChoseTemp.total | number:5) }}</p>
+															</div>
+														</div>
+														<div class="col-lg-12"
+															style="color: red; font-weight: bold;"
+															ng-show="(banHangDTOOffChoseTemp.chuongTrinhKhuyenMaiSelect.length > 0)">
+															Khuyến mãi HĐ <br />
+															<div>
+																<table style="width: 100%;">
+																	<thead>
+																		<tr>
+																			<th></th>
+																			<!-- Add more columns if needed -->
+																		</tr>
+																	</thead>
+																	<tbody>
+																		<tr
+																			ng-repeat="item_r_kmselect in banHangDTOOffChoseTemp.chuongTrinhKhuyenMaiSelect track by item_r_kmselect.code">
+																			<td>
+																				<div class="col-lg-12 pl-2 pr-0 pb-2"
+																					style="color: lightcoral; font-style: italic; text-decoration: underline;">
+																					{{item_r_kmselect.name}}</div>
+																			</td>
+																		</tr>
+																	</tbody>
+																</table>
+															</div>
+														</div>
+													</div>
+												</div>
+												<div class="col-lg-12">
+													<hr class="separator-line" />
+												</div>
+												<div class="col-lg-12 pl-0 pr-0">
+													<div class="col-lg-6 display_flex_center">
+														Giảm giá
+														<div
+															style="margin-left: 5px; color: steelblue; font-weight: bold;">
+															<div
+																ng-show="(banHangDTOOffChoseTemp.typeDiscount == PERCENT)">
+																<p class="mb-0 pb-0"
+																	style="text-align: center; text-decoration: underline; font-size: 17px;">
+																	({{banHangDTOOffChoseTemp.percentDiscount % 1 === 0 ?
+																	(banHangDTOOffChoseTemp.percentDiscount | number) :
+																	(banHangDTOOffChoseTemp.percentDiscount | number:5) }}
+																	%)</p>
+															</div>
+														</div>
+													</div>
+													<div class="col-lg-6 pl-0 pr-0">
+														<div style="float: right">
+															<p class="mb-0 pb-0"
+																style="text-decoration: underline; font-size: 17px;">
+																{{tab.banHangDTO.discount % 1 === 0 ?
+																(tab.banHangDTO.discount | number) :
+																(tab.banHangDTO.discount | number:5) }}</p>
+														</div>
+													</div>
+												</div>
+												<div class="col-lg-12">
+													<hr class="separator-line" />
+												</div>
+												<!-- thu khác -->
+												<div class="col-lg-12 pl-0 pr-0">
+													<div class="col-lg-6">
+														<span> </span>
+													</div>
+													<div class="col-lg-6"></div>
+												</div>
+												<div class="col-lg-12 pl-0 pr-0">
+													<div class="col-lg-6">
+														<label style="font-weight: bold;">Khách cần trả</label>
+													</div>
+													<div class="col-lg-6" style="text-align: right;">
+														<p class="mb-0 pb-0"
+															style="text-decoration: underline; font-size: 17px;">
+															{{banHangDTOOffChoseTemp.canTra % 1 === 0 ?
+															(banHangDTOOffChoseTemp.canTra | number) :
+															(banHangDTOOffChoseTemp.canTra | number:5) }}</p>
+													</div>
+												</div>
+												<div class="col-lg-12">
+													<hr class="separator-line" />
+												</div>
+												<div class="col-lg-12 pl-0 pr-0">
+													<div class="col-lg-6">
+														<span style="display: flex; align-items: flex-start;">Khách
+															thanh toán </span> <span
+															style="display: block; font-size: 12px; color: red; font-weight: bold;">
+															<label>{{banHangDTOOffChoseTemp.loaiThanhToanNames}}</label>
+														</span>
+													</div>
+													<div class="col-lg-6" style="text-align: right;">
+														{{banHangDTOOffChoseTemp.khachDua % 1 === 0 ?
+														(banHangDTOOffChoseTemp.khachDua | number) :
+														(banHangDTOOffChoseTemp.khachDua | number:5) }}</div>
+												</div>
+												<div class="col-lg-12 pl-0 pr-0">
+													<div class="col-lg-6">Tiền thừa trả khách</div>
+													<div class="col-lg-6" style="text-align: right;">
+														<p class="mb-0 pb-0"
+															style="text-decoration: underline; font-size: 17px;">
+															{{banHangDTOOffChoseTemp.tienThua % 1 === 0 ?
+															(banHangDTOOffChoseTemp.tienThua | number) :
+															(banHangDTOOffChoseTemp.tienThua | number:5) }}</p>
+													</div>
+												</div>
+												<div class="col-lg-12">
+													<hr class="separator-line" />
+												</div>
+												<div class="col-lg-12">
+													Ghi chú
+													<p>{{banHangDTOOffChoseTemp.note}}</p>
+												</div>
+											</div>
+											<!-- The following div will be pushed to the bottom -->
+											<div class="mt-auto">
+												<!-- Bottom-aligned content -->
+												<div class="col-lg-12 pl-0 pr-0">
+
+													<!-- button thanh toán -->
+
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div id="dlg_open_showImage" class="modal fade">
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<!-- Modal content goes here -->
+						<div class="modal-header">
+							<h4 class="modal-title">Xem ảnh</h4>
+							<button type="button" class="close-banhang-off-dialog"
+								ng-click="closeImageDialog('close')">
+								<span aria-hidden="true"><i class="fas fa-times"></i></span>
+							</button>
+						</div>
+						<div class="modal-body">
+							<div class="col-lg-12 pl-0 pr-0">
+								<img class="imagecus img-avatar"
+									style="width: 100%; height: 100%;" ng-src="{{imageUrl}}" />
+							</div>
+							<div class="col-lg-12"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div id="dia_view_report" class="modal fade">
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<!-- Modal content goes here -->
+						<div class="modal-header">
+							<h4 class="modal-title">In hóa đơn bán hàng</h4>
+						</div>
+						<div class="modal-body" style="padding: 5px;">
+							<div id="divReportHTML"
+								style="width: 100%; color: black !important;">
+								<style>
+/*print html */
+.tbReport {
+	border-spacing: 0;
+	border-collapse: collapse;
+	width: 100%;
+	margin: 0px !important;
+	font-size: 12px;
+}
+
+.tbReport .tr_header {
+	border-top: 1.2px solid #0b0b0b;
+	border-bottom: 1.2px solid #0b0b0b;
+}
+
+.vertical-align {
+	-webkit-writing-mode: vertical-rl;
+	-ms-writing-mode: tb-rl;
+	writing-mode: vertical-rl;
+	transform: rotate(180deg);
+	text-align: center;
+}
+
+.div_12 {
+	float: left;
+	width: 100%;
+	position: relative;
+	display: block;
+}
+
+.div_7 {
+	float: left;
+	width: 60%;
+	position: relative;
+	display: block;
+}
+
+.div_5 {
+	float: left;
+	width: 40%;
+	position: relative;
+	display: block;
+}
+
+.div_8 {
+	float: left;
+	width: 66.667%;
+	position: relative;
+	display: block;
+}
+
+.div_4 {
+	float: left;
+	width: 33.333%;
+	position: relative;
+	display: block;
+}
+
+.tong_don_hang {
+	padding-top: 20px;
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.tong_don_hang .textcus {
+	font-weight: bold;
+	font-size: 12px;
+}
+
+@media print {
+	/* Set all margins to 0 */
+	body {
+		margin: 0;
+		padding: 0;
+		margin-top: 0;
+	}
+}
+</style>
+								<div class="containerReport">
+									<div class="div_12"
+										style="min-height: 1px; padding-right: 0px; padding-left: 0px !important; height: 100%;">
+										<div class="div_12"
+											style="min-height: 1px; padding-bottom: 0px;">
+											<div style="width: 100%; padding-bottom: 10px;">
+												<div class="div_12" style="min-height: 1px; padding: 0;">
+													<img style="height: 70px;"
+														src="{{banHangDTOPrint.linkLogo}}" />
+													<div class="div_12" style="font-weight: bold;">Chi
+														nhánh: {{categoryInventorySelect.branchName}}</div>
+													<div class="div_12" ng-if="banHangDTOPrint.tuDongChuyenHoaDon">Mã số thuế:
+														{{categoryInventorySelect.taxCode}}</div>
+													<div class="div_12">Địa chỉ:
+														{{categoryInventorySelect.address}}</div>
+													<div class="div_12">Điện thoại CSKH / Customer
+														service: {{categoryInventorySelect.customerService}}</div>
+													<div class="div_12"
+														style="display: flex; align-items: baseline;">
+														<div style="width: 130px;">Hotline đặt hàng / Online
+															order:</div>
+														<span
+															style="white-space: pre-wrap; word-wrap: break-word;">{{categoryInventorySelect.onlineOrder}}</span>
+													</div>
+													<div class="div_12"
+														style="padding-top: 20px; padding-bottom: 20px; font-style: italic;">
+														Ngày bán: {{ banHangDTOPrint.date | date:'dd/MM/yyyy
+														HH:mm:ss' }}</div>
+													<div class="div_12"
+														style="text-align: center; padding-bottom: 15px">
+														<div class="div_12"
+															style="font-weight: bold; font-size: 15px;">HÓA ĐƠN
+															BÁN HÀNG</div>
+														<div>Mã hóa đơn: {{banHangDTOPrint.invoiceCode}}</div>
+													</div>
+													<div class="div_12"
+														style="font-weight: bold; font-size: 15px; padding-bottom: 15px">
+														NV thu ngân: {{banHangDTOPrint.accountDTO.memberName}}</div>
+												</div>
+											</div>
+										</div>
+										<div class="div_12"
+											style="padding: 0px; display: block; right: 0px; margin-left: 0px">
+											<div class="col-md-12" style="padding: 0px;">
+												<table class="tbReport" style="padding: 0px;">
+													<!-- <thead> -->
+													<tr class="tr_header" style="padding: 0px;">
+														<th rowspan="2" style="width: 150px; text-align: left;">Đơn
+															giá</th>
+														<th rowspan="2" style="width: 30px; text-align: center;">SL</th>
+														<th rowspan="2" style="width: 50px; text-align: right;">Thành
+															tiền</th>
+													</tr>
+													<tr
+														style="border-top: 1.2px solid #0b0b0b; border-bottom: 1.2px solid #0b0b0b;">
+													</tr>
+													<!-- </thead> -->
+													<tbody
+														ng-repeat="item in banHangDTOPrint.banHangDetailDTOs"
+														style="padding: 0px;">
+														<!-- start sản phẩm tách từ ctkm theo số lượng cố định -->
+														<tr ng-if="(item.banHangDetailDTOGiaBanThuong != null)">
+															<td colspan="3">
+																<div style="display: flex; align-items: flex-start;">
+																	<div style="padding-right: 5px">
+																		<div>{{item.banHangDetailDTOGiaBanThuong.productCokieDTO.codekiot}}</div>
+																		<div>{{item.banHangDetailDTOGiaBanThuong.productCokieDTO.barcodeCurrent}}</div>
+																	</div>
+																	<div>{{item.banHangDetailDTOGiaBanThuong.productCokieDTO.tenhang}}
+																		({{item.banHangDetailDTOGiaBanThuong.productCokieDTO.unit}}) <span style="font-style: italic;">(Không đạt KM {{item.banHangDetailDTOGiaBanThuong.note}})</span> 
+																		</div>
+																</div>
+															</td>
+														</tr>
+														<tr ng-if="(item.banHangDetailDTOGiaBanThuong != null)"
+															style="border-bottom: 1.2px #0b0b0b; border-bottom-style: dashed;">
+															<td>{{item.banHangDetailDTOGiaBanThuong.price % 1 === 0 ? (item.banHangDetailDTOGiaBanThuong.price | number) :
+																(item.banHangDetailDTOGiaBanThuong.price | number:5) }} <label ng-show=""
+																style="padding-left: 10px; text-decoration: line-through; display: {{item.banHangDetailDTOGiaBanThuong.discount&gt; 0? 'inline-block;': 'none;'}}">
+																	{{item.banHangDetailDTOGiaBanThuong.unitPrice % 1 === 0 ? (item.banHangDetailDTOGiaBanThuong.unitPrice | number)
+																	: (item.banHangDetailDTOGiaBanThuong.unitPrice | number:5) }}</label>
+															</td>
+															<td style="text-align: center;">{{item.banHangDetailDTOGiaBanThuong.quantity % 1
+																=== 0 ? (item.banHangDetailDTOGiaBanThuong.quantity | number) : (item.banHangDetailDTOGiaBanThuong.quantity |
+																number:5)  }}</td>
+															<td style="text-align: right;">{{item.banHangDetailDTOGiaBanThuong.total % 1 ===
+																0 ? (item.banHangDetailDTOGiaBanThuong.total | number) : (item.banHangDetailDTOGiaBanThuong.total | number:5) }}</td>
+														</tr>
+														<!-- end sản phẩm tách từ ctkm theo số lượng cố định -->
+														
+														<tr>
+															<td colspan="3">
+																<div style="display: flex; align-items: flex-start;">
+																	<div style="padding-right: 5px">
+																		<div>{{item.productCokieDTO.codekiot}}</div>
+																		<div>{{item.productCokieDTO.barcodeCurrent}}</div>
+																	</div>
+																	<div>{{item.productCokieDTO.tenhang}}
+																		({{item.productCokieDTO.unit}}) <span ng-if="(item.banHangDetailDTOGiaBanThuong != null)" style="font-style: italic;">(Áp dụng KM {{item.banHangDetailDTOGiaBanThuong.note}})</span> </div>
+																</div>
+															</td>
+														</tr>
+														<tr
+															style="border-bottom: 1.2px #0b0b0b; border-bottom-style: dashed;">
+															<td>{{item.price % 1 === 0 ? (item.price | number) :
+																(item.price | number:5) }} <label ng-show=""
+																style="padding-left: 10px; text-decoration: line-through; display: {{item.discount&gt; 0? 'inline-block;': 'none;'}}">
+																	{{item.unitPrice % 1 === 0 ? (item.unitPrice | number)
+																	: (item.unitPrice | number:5) }}</label>
+															</td>
+															<td style="text-align: center;">{{item.quantity % 1
+																=== 0 ? (item.quantity | number) : (item.quantity |
+																number:5 | trimZeros ) }}</td>
+															<td style="text-align: right;">{{item.total % 1 ===
+																0 ? (item.total | number) : (item.total | number:5) }}</td>
+														</tr>
+														<tr>
+															<td colspan="3">
+																<table style="width: 100%;">
+																	<thead>
+																		<tr>
+																			<th></th>
+																		</tr>
+																	</thead>
+																	<tbody
+																		ng-repeat="item_chuongtrinhkm in item.banHangKhuyenMaiDTOs">
+																		<tr>
+																			<td>
+																				<table style="width: 100%;">
+																					<thead>
+																						<tr>
+																							<th rowspan="2"
+																								style="width: 150px; text-align: left;"></th>
+																							<th rowspan="2"
+																								style="width: 30px; text-align: center;"></th>
+																							<th rowspan="2"
+																								style="width: 50px; text-align: right;"></th>
+																							<!-- Add more columns if needed -->
+																						</tr>
+																					</thead>
+																					<tbody
+																						ng-repeat="item_chuongtrinhkm_detail in item_chuongtrinhkm.banHangKhuyenMaiDetailDTOs">
+																						<tr>
+																							<td style="font-size: 12px;" colspan="3">{{item_chuongtrinhkm_detail.productCokieDTO.tenhang}}
+																								({{item_chuongtrinhkm_detail.productCokieDTO.unit}})</td>
+																						</tr>
+																						<tr
+																							style="border-bottom: 1.2px #0b0b0b; border-bottom-style: dashed;">
+																							<td style="font-size: 12px;">{{item_chuongtrinhkm_detail.price
+																								% 1 === 0 ? (item_chuongtrinhkm_detail.price |
+																								number) : (item_chuongtrinhkm_detail.price |
+																								number:5) }} <label
+																								ng-show="(item.percentDiscount != 0)"
+																								style="padding-left: 10px; text-decoration: line-through; font-size: 12px;">
+																									{{item_chuongtrinhkm_detail.unitPrice % 1 === 0
+																									? (item_chuongtrinhkm_detail.unitPrice |
+																									number) : (item_chuongtrinhkm_detail.unitPrice
+																									| number:5) }} </label>
+																							</td>
+																							<td style="text-align: center; font-size: 12px;">
+																								{{item_chuongtrinhkm_detail.quantity % 1 === 0 ?
+																								(item_chuongtrinhkm_detail.quantity | number) :
+																								(item_chuongtrinhkm_detail.quantity | number:5)
+																								}}</td>
+																							<td style="text-align: right; font-size: 12px;">
+																								{{item_chuongtrinhkm_detail.total % 1 === 0 ?
+																								(item_chuongtrinhkm_detail.total | number) :
+																								(item_chuongtrinhkm_detail.total | number:5) }}</td>
+																						</tr>
+																					</tbody>
+																				</table>
+																			</td>
+																		</tr>
+																	</tbody>
+																</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+											</div>
+											
+											<div class="div_12"
+												style="padding: 0px; border-bottom: 1.2px #0b0b0b; border-bottom-style: dashed;"
+												ng-style="{'display': donHangKmSanPham ? 'block' : 'none'}">
+												<div class="div_12"
+													style="font-weight: bold; font-size: 15px;">Khuyến
+													mãi hóa đơn</div>
+												<div style="padding: 0px;">
+													<table style="width: 100%; padding: 0px;">
+														<thead>
+															<tr>
+																<th></th>
+															</tr>
+														</thead>
+														<tbody>
+															<tr
+																ng-repeat="item_r_kmHD in banHangDTOPrint.banHangKhuyenMaiDTOHD track by item_r_kmHD.chuongTrinhKhuyenMaiId">
+																<td>
+																	<div class="col-lg-12 pl-0 pr-0 pb-2">
+																		<div style="padding: 0px;">
+																			<table style="width: 100%; padding: 0px;">
+																				<thead>
+																					<tr>
+																						<th rowspan="2"
+																							style="width: 150px; text-align: left;"></th>
+																						<th rowspan="2"
+																							style="width: 30px; text-align: center;"></th>
+																						<th rowspan="2"
+																							style="width: 50px; text-align: right;"></th>
+																						<!-- Add more columns if needed -->
+																					</tr>
+																				</thead>
+																				<tbody
+																					ng-repeat="item_chuongtrinhkm_detail in item_r_kmHD.banHangKhuyenMaiDetailDTOs">
+																					<tr>
+																						<td style="font-size: 12px;" colspan="3">{{item_chuongtrinhkm_detail.productCokieDTO.tenhang}}
+																							({{item_chuongtrinhkm_detail.productCokieDTO.unit}})</td>
+																					</tr>
+																					<tr
+																						style="border-bottom: 1.2px #0b0b0b; border-bottom-style: dashed;">
+																						<td style="font-size: 12px;">{{item_chuongtrinhkm_detail.price
+																							% 1 === 0 ? (item_chuongtrinhkm_detail.price |
+																							number) : (item_chuongtrinhkm_detail.price |
+																							number:5) }} <label
+																							ng-show="(item.percentDiscount != 0)"
+																							style="padding-left: 10px; text-decoration: line-through; font-size: 12px;">
+																								{{item_chuongtrinhkm_detail.unitPrice % 1 === 0
+																								? (item_chuongtrinhkm_detail.unitPrice | number)
+																								: (item_chuongtrinhkm_detail.unitPrice |
+																								number:5) }} </label>
+																						</td>
+																						<td style="text-align: center; font-size: 12px;">
+																							{{item_chuongtrinhkm_detail.quantity % 1 === 0 ?
+																							(item_chuongtrinhkm_detail.quantity | number) :
+																							(item_chuongtrinhkm_detail.quantity | number:5)
+																							}}</td>
+																						<td style="text-align: right; font-size: 12px;">
+																							{{item_chuongtrinhkm_detail.total % 1 === 0 ?
+																							(item_chuongtrinhkm_detail.total | number) :
+																							(item_chuongtrinhkm_detail.total | number:5) }}</td>
+																					</tr>
+																				</tbody>
+																			</table>
+																		</div>
+																	</div>
+																</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+
+											</div>
+											<div class="div_12"
+												style="padding: 0px; border-bottom: 1.2px #0b0b0b;font-size: 12px;"
+												ng-style="{'display': banHangDTOPrint.tongTienChietKhauSP != 0 ? 'block' : 'none'}">
+												<p>{{banHangDTOPrint.tongTienChietKhauSPStr}}</p>
+											</div>
+											
+											<!-- tạm thời không hiển thị -->
+											<div class="col-md-12 tong_don_hang" style="display:none;">
+												<div class="div_7" style="text-align: right;">
+													<div class="textcus">Tổng tiền hàng:</div>
+													<div class="textcus">Chiết khấu
+														{{banHangDTOPrint.percentDiscount}} % :</div>
+													<div class="textcus">Tổng thanh toán:</div>
+													<div class="textcus">Tiền khách đưa:</div>
+													<div class="textcus">Tiền thừa trả khách:</div>
+												</div>
+												<div class="div_5" style="text-align: right;">
+													<div class="textcus">{{banHangDTOPrint.total % 1 ===
+														0 ? (banHangDTOPrint.total | number) :
+														(banHangDTOPrint.total | number:5) }}</div>
+													<div class="textcus">{{banHangDTOPrint.discount % 1
+														=== 0 ? (banHangDTOPrint.discount | number) :
+														(banHangDTOPrint.discount | number:5) }}</div>
+													<div class="textcus">{{banHangDTOPrint.canTra % 1 ===
+														0 ? (banHangDTOPrint.canTra | number) :
+														(banHangDTOPrint.canTra | number:5) }}</div>
+													<div class="textcus">{{banHangDTOPrint.khachDua % 1
+														=== 0 ? (banHangDTOPrint.khachDua | number) :
+														(banHangDTOPrint.khachDua | number:5) }}</div>
+													<div class="textcus">{{banHangDTOPrint.tienThua % 1
+														=== 0 ? (banHangDTOPrint.tienThua | number) :
+														(banHangDTOPrint.tienThua | number:5) }}</div>
+												</div>
+												
+											</div>
+											<!-- tạm thời đóng -->
+											
+											<div class="div_12 tong_don_hang">
+												<div class="div_12">
+													<div class="div_5">
+														<div class="textcus">Tổng tiền hàng:</div>
+													</div>
+													<div class="div_7" style="text-align: right;">
+														<div class="textcus">{{banHangDTOPrint.total % 1 ===
+														0 ? (banHangDTOPrint.total | number) :
+														(banHangDTOPrint.total | number:5) }}</div>
+													</div>
+												</div>
+												
+												<div class="div_12">
+													<div class="div_5">
+														<div class="textcus">Giảm giá
+														{{banHangDTOPrint.percentDiscount}} % :</div>
+													</div>
+													<div class="div_7" style="text-align: right;">
+														<div class="textcus">{{banHangDTOPrint.discount % 1
+														=== 0 ? (banHangDTOPrint.discount | number) :
+														(banHangDTOPrint.discount | number:5) }}</div>
+													</div>
+												</div>
+												
+												<div class="div_12">
+													<div class="div_5">
+														<div class="textcus">Tổng thanh toán:</div>
+													</div>
+													<div class="div_7" style="text-align: right;">
+														<div class="textcus">{{banHangDTOPrint.canTra % 1 ===
+														0 ? (banHangDTOPrint.canTra | number) :
+														(banHangDTOPrint.canTra | number:5) }}</div>
+													</div>
+												</div>
+												
+												<div class="div_12">
+													<div class="div_5">
+														<div class="textcus">Tiền khách đưa:</div>
+													</div>
+													<div class="div_7" style="text-align: right;">
+														<div class="textcus">{{banHangDTOPrint.khachDua % 1
+														=== 0 ? (banHangDTOPrint.khachDua | number) :
+														(banHangDTOPrint.khachDua | number:5) }}</div>
+													</div>
+												</div>
+												<div class="div_12">
+													<div class="div_5">
+														<div class="textcus">Tiền thừa trả khách:</div>
+													</div>
+													<div class="div_7" style="text-align: right;">
+														<div class="textcus">{{banHangDTOPrint.tienThua % 1
+														=== 0 ? (banHangDTOPrint.tienThua | number) :
+														(banHangDTOPrint.tienThua | number:5) }}</div>
+													</div>
+												</div>
+												
+											</div>
+											
+											<div class="div_12 tong_don_hang" style="text-align: left;" 
+												ng-if="banHangDTOPrint.tuDongChuyenHoaDon">
+												<div class="div_12">
+													<div class="div_5">
+														<div class="textcus">Ký hiệu hóa đơn:</div>
+													</div>
+													<div class="div_7">
+														<div class="textcus">{{thongTinHoaDonDienTuAPI.invoiceSeries}}</div>
+													</div>
+												</div>
+
+												<div class="div_12">
+													<div class="div_5">
+														<div class="textcus">Số hóa đơn :</div>
+													</div>
+													<div class="div_7">
+														<div class="textcus">{{thongTinHoaDonDienTuAPI.invoiceNo}}</div>
+													</div>
+												</div>
+
+												<div class="div_12">
+													<div class="div_5">
+														<div class="textcus">Mã tra cứu:</div>
+													</div>
+													<div class="div_7">
+														<div class="textcus">{{thongTinHoaDonDienTuAPI.reservationCode}}</div>
+													</div>
+												</div>
+
+												<div class="div_12">
+													<div class="div_5">
+														<div class="textcus">Mã CQT:</div>
+													</div>
+													<div class="div_7">
+														<div class="textcus">{{thongTinHoaDonDienTuAPI.codeOfTax}}</div>
+													</div>
+												</div>
+
+												<div class="div_12">
+													<div class="div_5">
+														<div class="textcus">Website tra cứu:</div>
+													</div>
+													<div class="div_7">
+														<div class="textcus">{{linkTraCuuHoaDonDienTu}}</div>
+													</div>
+												</div>
+
+											</div>
+											
+											<div class="col-md-12"
+												style="padding-top: 20px; font-weight: bold; font-size: 15px;">Ghi
+												chú: {{banHangDTOPrint.note}}</div>
+
+											<div ng-bind-html="categoryInventorySelect.footerInvoice"></div>
+											
+										</div>
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+
+			<!-- bảng in xuất hddt -->
+			<div id="dia_view_report_hddt" class="modal fade">
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<!-- Modal content goes here -->
+						<div class="modal-header">
+							<h4 class="modal-title">In hóa đơn bán hàng</h4>
+						</div>
+						<div class="modal-body" style="padding: 5px;">
+							<div id="divReportHTML_hddt"
+								style="width: 100%; color: black !important;">
+								<style>
+/*print html */
+.tbReport {
+	border-spacing: 0;
+	border-collapse: collapse;
+	width: 100%;
+	margin: 0px !important;
+	font-size: 12px;
+}
+
+.tbReport .tr_header {
+	border-top: 1.2px solid #0b0b0b;
+	border-bottom: 1.2px solid #0b0b0b;
+}
+
+.vertical-align {
+	-webkit-writing-mode: vertical-rl;
+	-ms-writing-mode: tb-rl;
+	writing-mode: vertical-rl;
+	transform: rotate(180deg);
+	text-align: center;
+}
+
+.div_12 {
+	float: left;
+	width: 100%;
+	position: relative;
+	display: block;
+}
+
+.div_7 {
+	float: left;
+	width: 60%;
+	position: relative;
+	display: block;
+}
+
+.div_5 {
+	float: left;
+	width: 40%;
+	position: relative;
+	display: block;
+}
+
+.div_8 {
+	float: left;
+	width: 66.667%;
+	position: relative;
+	display: block;
+}
+
+.div_4 {
+	float: left;
+	width: 33.333%;
+	position: relative;
+	display: block;
+}
+
+.tong_don_hang {
+	padding-top: 20px;
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.tong_don_hang .textcus {
+	font-weight: bold;
+	font-size: 12px;
+}
+
+@media print {
+	/* Set all margins to 0 */
+	body {
+		margin: 0;
+		padding: 0;
+		margin-top: 0;
+	}
+}
+</style>
+								<div class="containerReport">
+									<div class="div_12"
+										style="min-height: 1px; padding-right: 0px; padding-left: 0px !important; height: 100%;">
+										<div class="div_12"
+											style="min-height: 1px; padding-bottom: 0px;">
+											<div style="width: 100%; padding-bottom: 10px;">
+												<div class="div_12"
+													style="min-height: 1px; padding: 0; font-size: 12px;">
+													<div class="div_12">{{categoryInventorySelect.tenKinhDoanh}}</div>
+													<div class="div_12">Mã số thuế:
+														{{categoryInventorySelect.taxCode}}</div>
+													<div class="div_12">{{categoryInventorySelect.addressHDDT}}</div>
+													<div class="div_12">Điện thoại:
+														{{categoryInventorySelect.customerService}}</div>
+													<div class="div_12"
+														style="text-align: center; padding-bottom: 15px">
+														<div class="div_12" style="font-weight: bold;">HÓA
+															ĐƠN BÁN HÀNG</div>
+													</div>
+													<div class="div_12"
+														style="padding-top: 10px; padding-bottom: 5px;">
+														<div class="div_4">Ngày</div>
+														<div class="div_8">{{ banHangDTOPrint.date |
+															date:'dd/MM/yyyy HH:mm:ss' }}</div>
+													</div>
+													<div class="div_12" style="padding-bottom: 5px;">
+														<div class="div_4">Mã hóa đơn</div>
+														<div class="div_8">{{banHangDTOPrint.invoiceCode}}</div>
+													</div>
+													<div class="div_12" style="padding-bottom: 5px;">
+														<div class="div_4">Thu ngân</div>
+														<div class="div_8">
+															{{banHangDTOPrint.accountDTO.memberName}}</div>
+													</div>
+
+													<div class="div_12"
+														style="padding-top: 10px; padding-bottom: 5px;">
+														<div class="div_4">Người mua hàng</div>
+														<div class="div_8">
+															{{banHangDTOPrint.customerDTOHDDT.nguoiMuaHang}}</div>
+													</div>
+													<div class="div_12" style="padding-bottom: 5px;">
+														<div class="div_4">Tên đơn vị</div>
+														<div class="div_8">
+															{{banHangDTOPrint.customerDTOHDDT.tenDonVi}}</div>
+													</div>
+													<div class="div_12" style="padding-bottom: 5px;">
+														<div class="div_4">Mã số thuế</div>
+														<div class="div_8">
+															{{banHangDTOPrint.customerDTOHDDT.maSoThue}}</div>
+													</div>
+													<div class="div_12" style="padding-bottom: 5px;">
+														<div class="div_4">Địa chỉ</div>
+														<div class="div_8">
+															{{banHangDTOPrint.customerDTOHDDT.diaChi}}</div>
+													</div>
+													<div class="div_12" style="padding-bottom: 20px;">
+														<div class="div_4">Hình thức thanh toán</div>
+														<div class="div_8">TM/CK</div>
+													</div>
+
+												</div>
+											</div>
+										</div>
+										<div class="div_12"
+											style="padding: 0px; display: block; right: 0px; margin-left: 0px;">
+											<div class="col-md-12" style="padding: 0px;">
+												<table class="tbReport" style="padding: 0px;">
+													<!-- <thead> -->
+													<tr class="tr_header" style="padding: 0px;">
+														<th rowspan="2" style="width: 120px; text-align: left;">Tên
+															mặt hàng</th>
+														<th rowspan="2" style="width: 30px; text-align: center;">Đơn
+															giá</th>
+														<th rowspan="2" style="width: 30px; text-align: center;">Số
+															lượng</th>
+														<th rowspan="2" style="width: 50px; text-align: right;">Thành
+															tiền</th>
+													</tr>
+													<tr
+														style="border-top: 1.2px solid #0b0b0b; border-bottom: 1.2px solid #0b0b0b;">
+													</tr>
+													<!-- </thead> -->
+													<tbody
+														ng-repeat="item in banHangDTOPrint.banHangDetailDTOs"
+														style="padding: 0px;">
+														<!-- <tr>
+															<td colspan="3">
+															
+																<div style="display: flex; align-items: flex-start;">
+																	<div style="padding-right: 5px">
+																		<div>{{item.productCokieDTO.codekiot}}</div>
+																		<div>{{item.productCokieDTO.barcodeCurrent}}</div>
+																	</div>
+																	<div>{{item.productCokieDTO.tenhang}}
+																		({{item.productCokieDTO.unit}})</div>
+																</div>
+															</td>
+														</tr> -->
+														<tr
+															style="border-bottom: 1.2px #0b0b0b; border-bottom-style: dashed;">
+															<td>{{item.productCokieDTO.tenhang}}
+																({{item.productCokieDTO.unit}})</td>
+															<td style="text-align: center;">{{item.price % 1 === 0 ? (item.price | number) :
+																(item.price | number:5) }} <label ng-show=""
+																style="padding-left: 10px; text-decoration: line-through; display: {{item.discount&gt; 0? 'inline-block;': 'none;'}}">
+																	{{item.unitPrice % 1 === 0 ? (item.unitPrice | number)
+																	: (item.unitPrice | number:5) }}</label>
+															</td>
+															<td style="text-align: center;">{{item.quantity % 1
+																=== 0 ? (item.quantity | number) : (item.quantity |
+																number:5) }}</td>
+															<td style="text-align: right;">{{item.total % 1 ===
+																0 ? (item.total | number) : (item.total | number:5) }}</td>
+														</tr>
+														<tr>
+															<td colspan="4">
+																<table style="width: 100%;">
+																	<thead>
+																		<tr>
+																			<th></th>
+																		</tr>
+																	</thead>
+																	<tbody
+																		ng-repeat="item_chuongtrinhkm in item.banHangKhuyenMaiDTOs">
+																		<tr>
+																			<td>
+																				<table style="width: 100%;">
+																					<thead>
+																						<tr>
+																							<th rowspan="2"
+																								style="width: 120px; text-align: left;"></th>
+																							<th rowspan="2"
+																								style="width: 30px; text-align: center;"></th>
+																							<th rowspan="2"
+																								style="width: 30px; text-align: center;"></th>
+																							<th rowspan="2"
+																								style="width: 50px; text-align: right;"></th>
+																							<!-- Add more columns if needed -->
+																						</tr>
+																					</thead>
+																					<tbody
+																						ng-repeat="item_chuongtrinhkm_detail in item_chuongtrinhkm.banHangKhuyenMaiDetailDTOs">
+
+																						<tr
+																							style="border-bottom: 1.2px #0b0b0b; border-bottom-style: dashed;">
+																							<td style="font-size: 12px;">{{item_chuongtrinhkm_detail.productCokieDTO.tenhang}}
+																								({{item_chuongtrinhkm_detail.productCokieDTO.unit}})</td>
+																							<td style="font-size: 12px;text-align: center;">{{item_chuongtrinhkm_detail.price
+																								% 1 === 0 ? (item_chuongtrinhkm_detail.price |
+																								number) : (item_chuongtrinhkm_detail.price |
+																								number:5) }} 
+																								<div>
+																									<label
+																										ng-show="(item.percentDiscount != 0)"
+																										style="text-decoration: line-through; font-size: 12px;">
+																											{{item_chuongtrinhkm_detail.unitPrice % 1 === 0
+																											? (item_chuongtrinhkm_detail.unitPrice |
+																											number) : (item_chuongtrinhkm_detail.unitPrice
+																											| number:5) }} </label>
+																								</div>
+																								
+																							</td>
+																							<td style="text-align: center; font-size: 12px;">
+																								{{item_chuongtrinhkm_detail.quantity % 1 === 0 ?
+																								(item_chuongtrinhkm_detail.quantity | number) :
+																								(item_chuongtrinhkm_detail.quantity | number:5)
+																								}}</td>
+																							<td style="text-align: right; font-size: 12px;">
+																								{{item_chuongtrinhkm_detail.total % 1 === 0 ?
+																								(item_chuongtrinhkm_detail.total | number) :
+																								(item_chuongtrinhkm_detail.total | number:5) }}</td>
+																						</tr>
+																					</tbody>
+																				</table>
+																			</td>
+																		</tr>
+																	</tbody>
+																</table>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+											</div>
+											<div class="div_12"
+												style="padding: 0px; border-bottom: 1.2px #0b0b0b;font-size: 12px;"
+												ng-style="{'display': banHangDTOPrint.tongTienChietKhauSP != 0 ? 'block' : 'none'}">
+												<p>{{banHangDTOPrint.tongTienChietKhauSPStr}}</p>
+											</div>
+											<div class="div_12"
+												style="padding: 0px; border-bottom: 1.2px #0b0b0b;"
+												ng-style="{'display': donHangKmSanPham ? 'block' : 'none'}">
+												<div class="div_12"
+													style="font-weight: bold; font-size: 12px;">Khuyến
+													mãi hóa đơn</div>
+												<div style="padding: 0px;">
+													<table style="width: 100%; padding: 0px;">
+														<thead>
+															<tr>
+																<th></th>
+															</tr>
+														</thead>
+														<tbody>
+															<tr
+																ng-repeat="item_r_kmHD in banHangDTOPrint.banHangKhuyenMaiDTOHD track by item_r_kmHD.chuongTrinhKhuyenMaiId">
+																<td>
+																	<div class="col-lg-12 pl-0 pr-0 pb-2">
+																		<div style="padding: 0px;">
+																			<table style="width: 100%; padding: 0px;">
+																				<thead>
+																					<tr>
+																						<th rowspan="2"
+																							style="width: 120px; text-align: left;"></th>
+																						<th rowspan="2"
+																							style="width: 30px; text-align: center;"></th>
+																						<th rowspan="2"
+																							style="width: 30px; text-align: center;"></th>
+																						<th rowspan="2"
+																							style="width: 50px; text-align: right;"></th>
+																						<!-- Add more columns if needed -->
+																					</tr>
+																				</thead>
+																				<tbody
+																					ng-repeat="item_chuongtrinhkm_detail in item_r_kmHD.banHangKhuyenMaiDetailDTOs">
+
+																					<tr
+																						style="border-bottom: 1.2px #0b0b0b; border-bottom-style: dashed;">
+																						<td style="font-size: 12px;">{{item_chuongtrinhkm_detail.productCokieDTO.tenhang}}
+																							({{item_chuongtrinhkm_detail.productCokieDTO.unit}})</td>
+																						<td style="font-size: 12px;text-align: center;">{{item_chuongtrinhkm_detail.price
+																							% 1 === 0 ? (item_chuongtrinhkm_detail.price |
+																							number) : (item_chuongtrinhkm_detail.price |
+																							number:5) }} 
+																							<div>
+																								<label
+																									ng-show="(item.percentDiscount != 0)"
+																									style="text-decoration: line-through; font-size: 12px;">
+																										{{item_chuongtrinhkm_detail.unitPrice % 1 === 0
+																										? (item_chuongtrinhkm_detail.unitPrice | number)
+																										: (item_chuongtrinhkm_detail.unitPrice |
+																										number:5) }} </label>
+																							</div>
+																						</td>
+																						<td style="text-align: center; font-size: 12px;">
+																							{{item_chuongtrinhkm_detail.quantity % 1 === 0 ?
+																							(item_chuongtrinhkm_detail.quantity | number) :
+																							(item_chuongtrinhkm_detail.quantity | number:5)
+																							}}</td>
+																						<td style="text-align: right; font-size: 12px;">
+																							{{item_chuongtrinhkm_detail.total % 1 === 0 ?
+																							(item_chuongtrinhkm_detail.total | number) :
+																							(item_chuongtrinhkm_detail.total | number:5) }}</td>
+																					</tr>
+																				</tbody>
+																			</table>
+																		</div>
+																	</div>
+																</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+
+											</div>
+											<div class="div_12 tong_don_hang">
+												<div class="div_4" style="text-align: left;">
+													<div class="textcus">Tổng tiền hàng:</div>
+													<div class="textcus">Giảm giá
+														{{banHangDTOPrint.percentDiscount}} % :</div>
+													<div class="textcus">Tổng thanh toán:</div>
+													<div class="textcus">Tiền khách đưa:</div>
+													<div class="textcus">Tiền thừa trả khách:</div>
+												</div>
+												<div class="div_8" style="text-align: left;">
+													<div class="textcus">{{banHangDTOPrint.total % 1 ===
+														0 ? (banHangDTOPrint.total | number) :
+														(banHangDTOPrint.total | number:5) }}</div>
+													<div class="textcus">{{banHangDTOPrint.discount % 1
+														=== 0 ? (banHangDTOPrint.discount | number) :
+														(banHangDTOPrint.discount | number:5) }}</div>
+													<div class="textcus">{{banHangDTOPrint.canTra % 1 ===
+														0 ? (banHangDTOPrint.canTra | number) :
+														(banHangDTOPrint.canTra | number:5) }}</div>
+													<div class="textcus">{{banHangDTOPrint.khachDua % 1
+														=== 0 ? (banHangDTOPrint.khachDua | number) :
+														(banHangDTOPrint.khachDua | number:5) }}</div>
+													<div class="textcus">{{banHangDTOPrint.tienThua % 1
+														=== 0 ? (banHangDTOPrint.tienThua | number) :
+														(banHangDTOPrint.tienThua | number:5) }}</div>
+												</div>
+											</div>
+
+											<div class="div_12 tong_don_hang" style="text-align: left;">
+												<div class="div_12">
+													<div class="div_4">
+														<div class="textcus">Ký hiệu hóa đơn:</div>
+													</div>
+													<div class="div_8">
+														<div class="textcus">{{thongTinHoaDonDienTuAPI.invoiceSeries}}</div>
+													</div>
+												</div>
+
+												<div class="div_12">
+													<div class="div_4">
+														<div class="textcus">Số hóa đơn :</div>
+													</div>
+													<div class="div_8">
+														<div class="textcus">{{thongTinHoaDonDienTuAPI.invoiceNo}}</div>
+													</div>
+												</div>
+
+												<div class="div_12">
+													<div class="div_4">
+														<div class="textcus">Mã tra cứu:</div>
+													</div>
+													<div class="div_8">
+														<div class="textcus">{{thongTinHoaDonDienTuAPI.reservationCode}}</div>
+													</div>
+												</div>
+
+												<div class="div_12">
+													<div class="div_4">
+														<div class="textcus">Mã CQT:</div>
+													</div>
+													<div class="div_8">
+														<div class="textcus">{{thongTinHoaDonDienTuAPI.codeOfTax}}</div>
+													</div>
+												</div>
+
+												<div class="div_12">
+													<div class="div_4">
+														<div class="textcus">Website tra cứu:</div>
+													</div>
+													<div class="div_8">
+														<div class="textcus">{{linkTraCuuHoaDonDienTu}}</div>
+													</div>
+												</div>
+
+											</div>
+
+
+										</div>
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+
+
+		</div>
+		<div id="dialogCategoryInventory" class="modal fade">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<!-- Modal content goes here -->
+					<div class="modal-header">
+						<h4 class="modal-title">Chọn chi nhánh</h4>
+					</div>
+					<div class="modal-body">
+						<select class="form-control" ng-model="categoryInventorySelect">
+							<option value="{{null}}">--Chọn chi nhánh--</option>
+							<option ng-repeat="opt in categoryInventories" value="{{opt}}">{{opt.branchName}}</option>
+						</select>
+						<div class="pt-2" style="display: flex; align-items: baseline;">
+							<input type="checkbox" id="findByFile" ng-model="findByFile" />
+							<label class="pl-2" for="findByFile">Tải sản phẩm từ file
+								tạo của admin</label>
+						</div>
+
+					</div>
+					<div class="modal-footer">
+						<button ng-click="selectCategoryInventory()" type="button"
+							class="btn btn-primary" data-dismiss="modal"
+							style="background-color: #56ad51 !important;">
+							<i class="fas fa-check-square"></i> Tiếp tục
+						</button>
+						<button ng-click="closeDialogCategoryInventory()" type="button"
+							class="btn btn-secondary" data-dismiss="modal">Close</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div id="dlg_open_khongtimthaysanpham" class="modal fade">
+			<div class="modal-dialog">
+				<div class="modal-content"
+					style="background: #dc3545; opacity: 0.8;">
+					<!-- Modal content goes here -->
+					<div class="modal-header"
+						style="border-bottom: none; padding-bottom: 0;">
+						<h4 class="modal-title"
+							style="text-align: center; width: 100%; color: white;">
+							<i class="fas fa-exclamation-circle"></i>
+						</h4>
+						<button type="button" class="close-banhang-off-dialog"
+							ng-click="closeDialogKhongTimThaySanPham('close')">
+							<span aria-hidden="true"><i class="fas fa-times"></i></span>
+						</button>
+					</div>
+					<div class="modal-body"
+						style="text-align: center; font-weight: bold;">
+						<div class="col-lg-12 modal-title"
+							style="padding-bottom: 10px; color: white; font-size: 18px; text-transform: uppercase;">
+							<h5>Không tìm thấy sản phẩm trong hệ thống!</h5>
+						</div>
+						<div class="col-lg-12">
+							<button ng-click="closeDialogKhongTimThaySanPham('close')"
+								class="btn btn-primary"
+								style="background-color: white !important; color: red; font-weight: bold; border-color: white !important;">
+								<i class="fas fa-check-square"></i>Đồng ý
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div id="dlg_open_khongthuocbanggia" class="modal fade">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<!-- Modal content goes here -->
+					<div class="modal-header"
+						style="border-bottom: none; padding-bottom: 0;">
+						<h4 class="modal-title" style="text-align: center; width: 100%;">
+							<i class="fas fa-exclamation-circle"></i> Cảnh báo
+						</h4>
+						<button type="button" class="close-banhang-off-dialog"
+							ng-click="closeDialogKhongThuocBangGia('close')">
+							<span aria-hidden="true"><i class="fas fa-times"></i></span>
+						</button>
+					</div>
+					<div class="modal-body" style="font-weight: 500;">
+						<div class="col-lg-12 modal-title"
+							style="padding-bottom: 10px; font-size: 15px;">
+							<h5>Không tìm thấy sản phẩm trong hệ thống!</h5>
+						</div>
+						<div class="col-lg-12">
+							<button ng-click="themSanPhamKhongThuocBangGia()"
+								class="btn btn-primary"
+								style="background-color: red !important; color: white; font-weight: bold; border-color: white !important;">
+								<i class="fas fa-check-square"></i>Có
+							</button>
+							<button ng-click="closeDialogKhongThuocBangGia('close')"
+								class="btn"
+								style="font-weight: bold; border-color: #212529 !important; color: #212529;">
+								<i class="fas fa-ban"></i>Không
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+		<div id="dialogThietLapIn" class="modal fade">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<!-- Modal content goes here -->
+					<div class="modal-header">
+						<h4 class="modal-title">Thiết lập in</h4>
+					</div>
+					<div class="modal-body">
+						<div class="col-lg-8">Số bản in (Liên)</div>
+						<div class="col-lg-4">
+							<input type="number" disabled="true"
+								class="form-control inputfieldcus inputfield_banhang_kiot inputfield_banhang_kiot_khachthanhtoan inputfield_banhang_kiot_quantity"
+								ng-model="thietLapIn.soBanIn" />
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button ng-click="apDungThietLapIn()" type="button"
+							class="btn btn-primary" data-dismiss="modal"
+							style="background-color: #56ad51 !important;">
+							<i class="fas fa-check-square"></i> Áp dụng
+						</button>
+						<button ng-click="taiThietLapIn()" type="button"
+							class="btn btn-primary" data-dismiss="modal"
+							style="background-color: #56ad51 !important;"
+							title="Lấy thiết lập in từ cài đặt của admin">
+							<i class="fas fa-download"></i> Tải thiết lập in
+						</button>
+						<button ng-click="closeDialogThietLapIn()" type="button"
+							class="btn btn-secondary" data-dismiss="modal">Bỏ qua</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div ng-show="loading" class="loading-overlay">
+			<div class="loader"></div>
+			<div class="message">Đang thực hiện, vui lòng chờ...</div>
+		</div>
+
+
+		<div ng-show="taiToanBoDuLieu" class="col-lg-12 footer-offline">
+			<h1></h1>
+		</div>
+
+	</div>
+
+	<script>
+// Example AJAX request to read data from the serial port
+//<![CDATA[
+           
+ //]]>
+   </script>
+	<script type="text/ng-template" id="customPopupTemplateProduct.xhtml">
+  <div style="display: flex;border-style: outset;padding: 5px;">
+    <a>
+	  <img class="img-autocomplete" ng-src="{{match.model.path}}"
+		style="width: 50px; height: 70px; object-fit: cover;" />
+    </a>
+	<div class="ml-2">
+		<h6>{{match.model.codekiot}} - {{match.model.tenhang}} ({{match.model.unit}})</h6>
+		<h6>{{ match.model.giaban % 1 === 0 ? (match.model.giaban | number) : (match.model.giaban | number:2) }}</h6>
+		<h6 style="margin-bottom: 0 !important;">Tồn: {{ match.model.quantity % 1 === 0 ? (match.model.quantity | number) : (match.model.quantity | number:2) }}</h6>
+	</div>
+  </div>
+</script>
+	<script type="text/ng-template" id="customPopupTemplateCustomer.xhtml">
+  <div style="display: flex;">
+		<h6>{{match.model.code}} - {{match.model.name}} ({{match.model.phone}})</h6>
+  </div>
+</script>
+	<script type="text/ng-template"
+		id="myPopoverTemplateBanHangDetailPrice.html">
+    <div class="form-group">
+		<div class="col-md-12 pl-0 pr-0">
+			<div class="col-md-12 pl-0 pr-0" style="display: flex;align-items: flex-start;">
+				<div style="width: 60px;">Đơn giá</div>
+				<div class="col-md-9 pl-0 pr-0" style="margin-bottom: 5px;">
+					<input type="number"
+						class="form-control inputfieldcus inputfield_banhang_kiot inputfield_banhang_kiot_khachthanhtoan inputfield_banhang_kiot_quantity"
+						ng-model="dynamicPopoverBanHangDetail.banHangDetailDTO.unitPrice"
+						ng-change="changeUnitPrice()" />
+				</div>
+			</div>
+		</div>
+		<div class="col-md-12 pl-0 pr-0" style="display: flex;align-items: flex-start;">
+			<div style="width: 60px;">Giảm giá</div>
+			<div class="pl-0 pr-0" style="width: 100px; float: left;">
+				<input type="number" ng-show="dynamicPopoverBanHangDetail.banHangDetailDTO.typeDiscount == VND"
+						class="form-control inputfieldcus inputfield_banhang_kiot inputfield_banhang_kiot_khachthanhtoan inputfield_banhang_kiot_quantity"
+						ng-model="dynamicPopoverBanHangDetail.banHangDetailDTO.discount"
+						ng-change="calculatorPercentDiscount()" />
+				<input type="number" ng-show="dynamicPopoverBanHangDetail.banHangDetailDTO.typeDiscount == PERCENT"
+						class="form-control inputfieldcus inputfield_banhang_kiot inputfield_banhang_kiot_khachthanhtoan inputfield_banhang_kiot_quantity"
+						ng-model="dynamicPopoverBanHangDetail.banHangDetailDTO.percentDiscount"
+						ng-change="calculatorDiscount()" />
+			</div>
+			<div style="width: 55px; float: left;">
+				<div class="btn-group">
+					<button type="button"
+							class="btn" style="background: lightgray;" ng-model="dynamicPopoverBanHangDetail.banHangDetailDTO.typeDiscount" uib-btn-radio="'vnd'">VND</button>
+					<button type="button"
+							class="btn" style="background: lightgray;" ng-model="dynamicPopoverBanHangDetail.banHangDetailDTO.typeDiscount" uib-btn-radio="'phantram'">%</button>
+   				</div>
+			</div>
+		</div>
+		<div class="col-md-12 pl-0 pr-0" style="display: flex;align-items: flex-start;">
+			<div style="width: 60px;">Giá bán</div>
+			<div class="col-md-9 pl-0 pr-0">
+				<input type="number"
+						class="form-control inputfieldcus inputfield_banhang_kiot inputfield_banhang_kiot_khachthanhtoan inputfield_banhang_kiot_quantity"
+						ng-model="dynamicPopoverBanHangDetail.banHangDetailDTO.price"
+						ng-change="changePrice()" />
+			</div>
+		</div>
+    </div>
+    </script>
+	<script type="text/ng-template"
+		id="myPopoverTemplateChuongTrinhKm.html">
+    <div class="form-group">
+		<div class="col-md-12 pl-0 pr-0">
+		{{dynamicPopoverChuongTrinhKm.content}}
+		</div>
+	</div>
+</script>
+	<script type="text/ng-template"
+		id="myPopoverTemplateBanHangDTODiscount.html">
+<div class="form-group">
+		<div class="col-md-12 pl-0 pr-0" style="display: flex;align-items: flex-start;">
+			<div style="width: 60px;">Giảm giá</div>
+			<div class="pl-0 pr-0" style="width: 100px; float: left;">
+				<input type="number" ng-show="dynamicPopoverBanHangDTODiscount.banHangDTO.typeDiscount == 'vnd'"
+						class="form-control inputfieldcus inputfield_banhang_kiot inputfield_banhang_kiot_khachthanhtoan inputfield_banhang_kiot_quantity"
+						ng-model="dynamicPopoverBanHangDTODiscount.banHangDTO.discount"
+						ng-change="calculatorPercentDiscountBanHang()" />
+				<input type="number" ng-show="dynamicPopoverBanHangDTODiscount.banHangDTO.typeDiscount == 'phantram'"
+						class="form-control inputfieldcus inputfield_banhang_kiot inputfield_banhang_kiot_khachthanhtoan inputfield_banhang_kiot_quantity"
+						ng-model="dynamicPopoverBanHangDTODiscount.banHangDTO.percentDiscount"
+						ng-change="calculatorDiscountBanHang()" />
+			</div>
+			<div style="width: 55px; float: left;">
+				<div class="btn-group">
+					<button type="button" ng-click="showTypeDiscountBanHang()"
+							class="btn" style="background: lightgray;" ng-model="dynamicPopoverBanHangDTODiscount.banHangDTO.typeDiscount" uib-btn-radio="'vnd'">VND</button>
+					<button type="button" ng-click="showTypeDiscountBanHang()"
+							class="btn" style="background: lightgray;" ng-model="dynamicPopoverBanHangDTODiscount.banHangDTO.typeDiscount" uib-btn-radio="'phantram'">%</button>
+   				</div>
+			</div>
+		</div>
+		<div class="col-md-12 pl-0 pr-0" style="display: flex;align-items: flex-start;">
+			<div style="width: 100px;">Tổng giảm giá</div>
+			<div class="col-md-6 pl-0 pr-0" style="text-align: right;">
+				<div>{{dynamicPopoverBanHangDTODiscount.banHangDTO.totalDiscount % 1 === 0 ? (dynamicPopoverBanHangDTODiscount.banHangDTO.totalDiscount | number)
+															: (dynamicPopoverBanHangDTODiscount.banHangDTO.totalDiscount | number:5) }}</div>
+			</div>
+		</div>
+    </div>
+</script>
+</body>
+</html>
